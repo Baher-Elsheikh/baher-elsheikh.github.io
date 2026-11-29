@@ -233,7 +233,10 @@ const TOOLS = [
     codes: "ASME PCC-2 Mandatory Appendices 501-II, 501-III", codeList: ["ASME PCC-2"], url: "calculators/pneumatic-test-distance/", status: "live", featured: false },
   { title: "Remaining life and inspection interval", category: "Inspection", area: "inspection-and-integrity",
     desc: "Long-term and short-term corrosion rates, remaining life, retirement date, next inspection interval and MAWP at the next inspection for vessels and piping.",
-    codes: "API 510; API 570; ASME VIII-1 UG-27; ASME B31.3", codeList: ["API 510", "API 570"], url: "calculators/remaining-life/", status: "live", featured: true }
+    codes: "API 510; API 570; ASME VIII-1 UG-27; ASME B31.3", codeList: ["API 510", "API 570"], url: "calculators/remaining-life/", status: "live", featured: true },
+  { title: "Pipework vibration screening (EI, VDI 3842)", category: "Piping", area: "inspection-and-integrity",
+    desc: "Measured vibration velocity against peak frequency, plotted on the EI Figure T7-2 criteria and the VDI 3842 guide curves, with the zone of each point.",
+    codes: "EI vibration guidelines Figure T7-2; VDI 3842", codeList: ["EI vibration guidelines", "VDI 3842"], url: "calculators/pipework-vibration/", status: "live", featured: false }
 ];
 
 const CODES = {
@@ -270,10 +273,13 @@ const CODES = {
   "NBIC": "National Board Inspection Code (ANSI/NB-23): installation, inspection, repair and alteration of pressure-retaining items",
   "ASTM A770": "Through-thickness tension testing of steel plates for special applications",
   "EN 10164": "Steel products with improved deformation properties perpendicular to the surface (Z-grades)",
-  "ASTM E140": "Hardness conversion tables for metals"
+  "ASTM E140": "Hardness conversion tables for metals",
+  "EI vibration guidelines": "Energy Institute: guidelines for the avoidance of vibration induced fatigue failure in process pipework",
+  "VDI 3842": "Vibrations in piping systems"
 };
 
 const EDITIONS = {
+  "ASME VIII-1": "2025 (cylindrical shell, formed heads and heat exchanger tube calculators); 2023 (non-standard flange calculator)",
   "ASME PCC-2": "2022 (pneumatic test calculator)",
   "ASTM A370": "A370-26 (hardness conversion calculator)",
   "ASTM E140": "E140-12b(2019)e1 (hardness conversion calculator)"

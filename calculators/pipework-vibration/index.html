@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pipework Vibration Screening Calculator | EI Figure T7-2 and VDI 3842</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Free pipework vibration screening calculator: plot measured vibration velocity (mm/s RMS) against peak frequency on the Energy Institute (EI) Figure T7-2 criteria and the VDI 3842 guide curves, with the limits, zones and every equation shown.">
+<meta name="keywords" content="pipework vibration criteria, piping vibration screening, Energy Institute vibration guidelines, EI Figure T7-2, VDI 3842, vibration velocity mm/s RMS, vibration induced fatigue, concern problem acceptable, piping vibration calculator">
+<meta name="author" content="Mohamed Mostafa">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://baher-elsheikh.github.io/calculators/pipework-vibration/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baher-elsheikh.github.io/calculators/pipework-vibration/">
+<meta property="og:title" content="Pipework Vibration Screening: EI Figure T7-2 and VDI 3842">
+<meta property="og:description" content="Plot measured piping vibration on the EI and VDI 3842 screening charts and read the zone, with every equation shown. Prepared by Mohamed Mostafa.">
+<meta property="og:image" content="https://baher-elsheikh.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pipework Vibration Screening Calculator","url":"https://baher-elsheikh.github.io/calculators/pipework-vibration/","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Screening of measured pipework vibration velocity against the Energy Institute Figure T7-2 criteria and the VDI 3842 guide curves.","author":{"@type":"Person","name":"Mohamed Mostafa","sameAs":["https://www.linkedin.com/in/mohamed-mostafa-6921a7b5/"]}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0F5; --panel:#FFFFFF; --ink:#121A30; --steel:#545E74; --rule:#CDD2DE;
+  --accent:#14245E; --accent-soft:#E1E5F2; --ok:#1E7A4C; --ok-soft:#DDF0E5;
+  --bad:#AE2A1F; --bad-soft:#F7DEDA; --warn:#8A5A00; --warn-soft:#F6EAD0;
+  --field:#F7F8FB; --wall:#7E8E98; --tol:#B9C4CA;
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1424; --panel:#171E33; --ink:#E6EAF5; --steel:#9AA4BE; --rule:#2A3352;
+    --accent:#A9B8EE; --accent-soft:#1D2648; --ok:#5CC48E; --ok-soft:#163427;
+    --bad:#F08A7E; --bad-soft:#3E1D1A; --warn:#E3B65A; --warn-soft:#3A2E14;
+    --field:#11172A; --wall:#6E808B; --tol:#3F4E57; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1424; --panel:#171E33; --ink:#E6EAF5; --steel:#9AA4BE; --rule:#2A3352;
+  --accent:#A9B8EE; --accent-soft:#1D2648; --ok:#5CC48E; --ok-soft:#163427;
+  --bad:#F08A7E; --bad-soft:#3E1D1A; --warn:#E3B65A; --warn-soft:#3A2E14;
+  --field:#11172A; --wall:#6E808B; --tol:#3F4E57; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+h1{font-family:var(--math);font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0;letter-spacing:-.01em}
+.home{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;margin-bottom:14px}
+.home img{height:40px;width:auto}
+.topnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:14px}
+.topnav .home{margin-bottom:0}
+.navlinks{display:inline-flex;gap:14px;font-size:14.5px}
+.navlinks a{color:var(--accent);text-decoration:none;font-weight:500}
+.navlinks a:hover{text-decoration:underline}
+@media print{.topnav{display:none}}
+.home:hover span{color:var(--accent)}
+.lg-dark{display:none}
+.f input:disabled,.f select:disabled{opacity:.45}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lg-light{display:none}:root:not([data-theme="light"]) .lg-dark{display:inline}}
+:root[data-theme="dark"] .lg-light{display:none}
+:root[data-theme="dark"] .lg-dark{display:inline}
+.basis{color:var(--steel);font-size:13.5px;margin-top:8px;max-width:70ch}
+.byline{font-size:14px;margin-top:10px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.byline .links{display:inline-flex;gap:12px}
+.byline a,footer a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.byline a:hover,footer a:hover{text-decoration-thickness:2px}
+@media print{.byline a::after{content:" (" attr(href) ")";font-weight:400;color:var(--steel)}}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 14px var(--sans);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* verdict + wall gauge */
+.verdict{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:22px 24px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,1.6fr);gap:20px 32px;align-items:center;margin-bottom:22px}
+.verdict .state{font-family:var(--math);font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.verdict .state.ok{color:var(--ok)} .verdict .state.bad{color:var(--bad)}
+.verdict .sub{color:var(--steel);margin-top:6px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid transparent}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.info{background:var(--accent-soft);color:var(--accent)}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge text{font-family:var(--sans);font-size:11px;fill:var(--steel);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.gauge .lab{fill:var(--ink);font-weight:500}
+.gcap{font-size:12px;color:var(--steel);margin-top:4px}
+
+/* layout */
+.cols{display:grid;grid-template-columns:380px minmax(0,1fr);gap:22px;align-items:start}
+aside.inputs{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:6px 18px 18px;position:sticky;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 24px - env(safe-area-inset-top,0px));overflow:auto}
+fieldset{border:0;border-top:1px solid var(--rule);margin:14px 0 0;padding:12px 0 0}
+fieldset:first-of-type{border-top:0}
+legend{font-weight:600;font-size:14px;padding:0}
+.f{display:grid;grid-template-columns:1fr 112px 46px;gap:6px;align-items:center;margin-top:7px}
+.f.wide{grid-template-columns:1fr 1.4fr}
+.f label{font-size:13px;color:var(--ink)}
+.f label i{font-family:var(--math);font-size:15px}
+.f .u{font-size:12px;color:var(--steel)}
+input,select{font:14px var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:5px;padding:5px 7px;width:100%;font-variant-numeric:tabular-nums}
+input[type=number]{text-align:right}
+input:disabled{opacity:.6}
+input.need{background:#FFF7D6;border-color:#D9B84A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) input.need{background:#33290F;border-color:#7A6420}}
+:root[data-theme="dark"] input.need{background:#33290F;border-color:#7A6420}
+.hint{font-size:12px;color:var(--steel);margin:4px 0 0;line-height:1.4}
+
+/* calculation report */
+main.report{display:flex;flex-direction:column;gap:18px;min-width:0}
+section.step{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 20px 12px}
+.step h2{font-size:17px;font-weight:600;margin:0;display:flex;gap:10px;align-items:baseline}
+.step h2 .n{font-family:var(--math);color:var(--accent);font-size:20px;min-width:1.2em}
+.step .ref{color:var(--steel);font-size:12.5px;margin:2px 0 8px 32px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:7px 8px;border-top:1px solid var(--rule);vertical-align:baseline}
+td.lb{width:30%;color:var(--ink)}
+td.eq{font-family:var(--math);font-size:15.5px;white-space:nowrap}
+td.sb{font-family:var(--math);font-size:15px;color:var(--steel);white-space:nowrap}
+td.v{text-align:right;font-weight:600;white-space:nowrap}
+td.v small{display:block;font-weight:400;color:var(--steel);font-size:12px}
+td.un{color:var(--steel);font-size:12.5px;white-space:nowrap;width:44px}
+.result{margin:10px 0 4px;padding:9px 12px;border-radius:6px;font-weight:500;font-size:14px}
+.result.ok{background:var(--ok-soft);color:var(--ok)} .result.bad{background:var(--bad-soft);color:var(--bad)}
+.result.warn{background:var(--warn-soft);color:var(--warn)} .result.info{background:var(--accent-soft);color:var(--accent)}
+.note{font-size:12.5px;color:var(--steel);margin:6px 0 0}
+.schtbl td{text-align:center;font-size:12.5px;padding:5px 4px}
+.schtbl td.sel{outline:2px solid var(--accent);font-weight:600}
+.schtbl td.okc{background:var(--ok-soft);color:var(--ok)} .schtbl td.badc{color:var(--steel)}
+.schtbl th{font-size:12px;font-weight:600;padding:5px 4px;border-bottom:1px solid var(--rule)}
+
+/* how to use */
+section.howto{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 22px 14px;margin-top:22px}
+.howto h2{font-family:var(--math);font-weight:600;font-size:24px;margin:0 0 4px}
+.howto h3{font-size:15px;font-weight:600;margin:18px 0 6px}
+.howto p,.howto li{font-size:14px;max-width:85ch}
+.howto ol,.howto ul{padding-left:22px;margin:6px 0}
+.howto li{margin:5px 0}
+.howto .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 32px}
+
+footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:6px}
+.printhead{display:none}
+
+@media (max-width:980px){
+  .cols{grid-template-columns:1fr}
+  aside.inputs{position:static;max-height:none}
+  .verdict{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:18px 14px 36px}
+  td.eq,td.sb{white-space:normal}
+  td.lb{width:auto}
+  .howto{padding:16px 14px 12px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .verdict .state{transition:color .25s}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff}
+  body{font-size:11px}
+  .actions,.noprint{display:none!important}
+  .cols{grid-template-columns:1fr}
+  aside.inputs{position:static;max-height:none;border:0;padding:0}
+  section.step,.verdict{break-inside:avoid;border-color:#999}
+  .printhead{display:block;font-size:11px;margin-bottom:8px}
+  input,select{border:0;background:none;padding:0}
+}
+</style>
+<style>
+:root{
+  --z-acc:#D3EBC4; --z-con:#F7E5A8; --z-pro:#F3C3BC; --z-hf:#E3E5EC;
+  --z-bd:#E6F2DF; --z-de:#C6E5B4; --z-ma:#FFF1AA; --z-co:#FBD5A5; --z-da:#F2B8B5;
+  --l-con:#A87400; --l-pro:#AE2A1F; --l-1:#A8231B; --l-2:#C45A12; --l-3:#9A7A00; --l-4:#3E7A2E;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --z-acc:#203B29; --z-con:#433A1A; --z-pro:#4A2421; --z-hf:#232A3D;
+    --z-bd:#1A2F22; --z-de:#254530; --z-ma:#42401C; --z-co:#48321A; --z-da:#4A2321;
+    --l-con:#E3B65A; --l-pro:#F08A7E; --l-1:#F08A7E; --l-2:#F0A060; --l-3:#E0CC60; --l-4:#7CCB7A;
+  }
+}
+:root[data-theme="dark"]{
+  --z-acc:#203B29; --z-con:#433A1A; --z-pro:#4A2421; --z-hf:#232A3D;
+  --z-bd:#1A2F22; --z-de:#254530; --z-ma:#42401C; --z-co:#48321A; --z-da:#4A2321;
+  --l-con:#E3B65A; --l-pro:#F08A7E; --l-1:#F08A7E; --l-2:#F0A060; --l-3:#E0CC60; --l-4:#7CCB7A;
+}
+.verdict .state.warn{color:var(--warn)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.diag{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px 12px;min-width:0}
+.diag h2{font-size:16px;font-weight:600;margin:0}
+.diag .ref{color:var(--steel);font-size:12.5px;margin:2px 0 0}
+.diag svg{width:100%;height:auto;display:block;margin-top:8px;touch-action:manipulation;cursor:crosshair}
+.diag svg text{font-family:var(--sans);font-size:11px;fill:var(--steel)}
+.diag svg .zl{font-size:12.5px;font-weight:600;fill:var(--ink);opacity:.8}
+.diag svg .ll{font-size:10.5px;font-weight:500;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.diag svg .pl{font-size:11.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.readout{font-size:13px;color:var(--steel);min-height:2.8em;margin-top:4px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--steel);margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:11px;border-radius:2px;border:1px solid var(--rule)}
+table.pts{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+table.pts th{font-weight:600;text-align:left;padding:3px 2px;color:var(--steel);font-size:12px}
+table.pts td{padding:2px;border:0}
+table.pts td:first-child{width:22px;text-align:center;color:var(--steel);font-size:12px}
+table.pts input{padding:4px 5px}
+table.pts input[type=text]{font-size:12.5px}
+table.pts td.cf input,table.pts td.cv input{width:66px}
+table.pts tr.sel td:first-child{color:var(--accent);font-weight:700}
+table.pts tr.sel input{border-color:var(--accent)}
+button.x{padding:2px 7px;font-size:13px;line-height:1.2}
+.addrow{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table.all{font-size:13px}
+table.all th{font-weight:600;text-align:left;padding:5px 8px;color:var(--steel);font-size:12px;border-bottom:1px solid var(--rule)}
+table.all td{padding:6px 8px}
+table.all tr.sel td{background:var(--accent-soft)}
+table.all tr{cursor:pointer}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.info{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:980px){.charts{grid-template-columns:1fr}}
+@media (max-width:560px){.diag{padding:12px 10px 10px} table.all th,table.all td{padding:5px 3px} table.all .tag{white-space:normal;padding:1px 5px} table.all{font-size:12px} section.step td{padding:6px 3px} section.step td.un{width:auto;font-size:11.5px} section.step td.lb{font-size:12.5px} section.step td.eq{font-size:14px} section.step td.sb{font-size:13px}}
+@media print{.charts{grid-template-columns:1fr 1fr}.diag{break-inside:avoid}.addrow,button.x{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <nav class="topnav" aria-label="Site"><a class="home" href="../../"><img class="lg-light" src="../../assets/gear-light.png" alt=""><img class="lg-dark" src="../../assets/gear-dark.png" alt=""><span>Baher Elsheikh</span></a><span class="navlinks"><a href="../../">Home</a><a href="../">All calculators</a></span></nav>
+      <h1>Pipework vibration screening</h1>
+      <div class="byline">Prepared by: <strong>Mohamed Mostafa</strong>
+        <span class="links"><a href="https://www.linkedin.com/in/mohamed-mostafa-6921a7b5/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></div>
+      <div class="basis">Measured vibration velocity (mm/s RMS) at the peak frequency, screened against the Energy Institute (EI) pipework vibration criteria (Figure T7-2: Acceptable, Concern, Problem) and the VDI 3842 vibration velocity guide curves (Design, Marginal, Correction, Danger). Both charts are interactive.</div>
+    </div>
+    <div class="actions">
+      <button type="button" id="btnHow">How to use</button>
+      <button type="button" id="btnExample">Load example</button>
+      <button type="button" id="btnClear">Clear inputs</button>
+      <button type="button" class="primary" id="btnPrint">Print / save PDF</button>
+    </div>
+  </header>
+
+  <div class="printhead" id="printhead"></div>
+
+  <div class="verdict" aria-live="polite">
+    <div>
+      <div class="state" id="vState">—</div>
+      <div class="sub" id="vSub"></div>
+      <div class="chips" id="vChips"></div>
+    </div>
+    <div>
+      <div class="tbl"><table id="sumtab"></table></div>
+    </div>
+  </div>
+
+  <div class="charts">
+    <section class="diag" aria-label="EI pipework vibration criteria chart">
+      <h2>EI pipework vibration criteria</h2>
+      <p class="ref">Figure T7-2: velocity against peak frequency, log scales</p>
+      <svg id="cEI" viewBox="0 0 560 420" role="img" aria-label="EI chart with the Acceptable, Concern, Problem and high frequency zones and the measured points"></svg>
+      <div class="readout" id="rEI">Move the pointer over the chart to read the limits; click to move the selected point there.</div>
+      <div class="legend" id="lgEI"></div>
+    </section>
+    <section class="diag" aria-label="VDI 3842 vibration velocity chart">
+      <h2>VDI 3842 vibration velocity guide curves</h2>
+      <p class="ref">Boundary lines <i>V</i> = <i>A</i> &middot; <i>f</i><sup><i>n</i></sup>, log scales</p>
+      <svg id="cVDI" viewBox="0 0 560 420" role="img" aria-label="VDI 3842 chart with the Design, Marginal, Correction and Danger zones and the measured points"></svg>
+      <div class="readout" id="rVDI">Move the pointer over the chart to read the zone; click to move the selected point there.</div>
+      <div class="legend" id="lgVDI"></div>
+    </section>
+  </div>
+
+  <div class="cols">
+    <aside class="inputs" aria-label="Inputs">
+      <fieldset>
+        <legend>Survey</legend>
+        <div class="f wide"><label for="tag">Line / system</label><input id="tag" type="text" placeholder="e.g. Pump P-101 discharge line"></div>
+        <div class="f wide"><label for="prep">Prepared by</label><input id="prep" type="text"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Measured points</legend>
+        <table class="pts">
+          <thead><tr><th>#</th><th>Point / location</th><th>Peak <i>f</i>, Hz</th><th><i>V</i>, mm/s RMS</th><th></th></tr></thead>
+          <tbody id="ptbody"></tbody>
+        </table>
+        <div class="addrow"><button type="button" id="btnAdd">Add point</button>
+          <label class="hint" for="sel" style="margin:0">Point in the report</label><select id="sel" style="width:auto"></select></div>
+        <p class="hint">For each location, read the highest peak of the velocity spectrum (mm/s RMS) and its frequency. Measure in three directions and enter the worst one. Click a point on either chart, or a row in step 4, to show it in the report.</p>
+      </fieldset>
+    </aside>
+
+    <main class="report" id="report"></main>
+  </div>
+
+  <section class="howto noprint" id="howto" aria-labelledby="h-how">
+    <h2 id="h-how">How to use this calculator</h2>
+    <p>Flow-induced turbulence, pulsation from pumps and compressors, and mechanical excitation make process pipework vibrate. Most vibration is harmless, but some leads to fatigue cracks at welds, small-bore connections and supports. A velocity screening chart separates the measurements that need no further action from those that need a closer look. Velocity is used because it is roughly proportional to the dynamic stress in a vibrating pipe span, over a wide frequency range.</p>
+    <div class="grid">
+      <div>
+        <h3>Steps</h3>
+        <ol>
+          <li><strong>Measure.</strong> Take vibration velocity spectra on the main pipe at the points of highest movement (mid-span, bends, near pumps and compressors), in three directions.</li>
+          <li><strong>Enter each point</strong>: the frequency of the highest peak and its velocity in mm/s RMS. Add as many points as the survey has.</li>
+          <li><strong>Read the charts.</strong> Each point is plotted on the EI chart and the VDI 3842 chart. Hover to read the limits at any frequency; click to move the selected point.</li>
+          <li><strong>Check the report</strong> for the selected point: the limit lines at its frequency, with every substitution, and the zone. Step 4 lists all points.</li>
+          <li><strong>Act on the result.</strong> EI Concern: carry out a more detailed assessment or monitor. EI Problem: corrective action. At 300 Hz and above the EI chart does not apply: seek specialist advice.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Good practice</h3>
+        <ul>
+          <li>A point exactly on a line is placed in the higher zone, as in the spreadsheet.</li>
+          <li>Screen the worst direction at each location. If the spectrum has several peaks, check each peak against the chart, not only the overall value.</li>
+          <li>The EI criteria are for main-line pipework. Small-bore connections (vents, drains, instrument tappings) need their own assessment, even when the main line is Acceptable.</li>
+          <li>Repeat the survey after a change in operating conditions (flow rate, speed, valve position), since the peak frequency and level can change.</li>
+        </ul>
+        <h3>Basis and limits</h3>
+        <ul>
+          <li>EI lines: the equations of Figure T7-2, log<sub>10</sub> <i>V</i> = (log<sub>10</sub> <i>f</i> + <i>a</i>) / <i>b</i>, with the constants shown in step 2.</li>
+          <li>VDI 3842 lines: read off the VDI 3842 figure and fitted as <i>V</i> = <i>A</i> &middot; <i>f</i><sup><i>n</i></sup> (step 3). They are approximate; check against the standard for a borderline case.</li>
+          <li>This is a screening tool. It does not replace a detailed fatigue assessment, a pulsation study or a mechanical response analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Prepared by: Mohamed Mostafa (<a href="https://www.linkedin.com/in/mohamed-mostafa-6921a7b5/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>). Version 1.0, November 2026 (from the spreadsheet Pipework Vibration Criteria). References: Energy Institute, Guidelines for the avoidance of vibration induced fatigue failure in process pipework, Figure T7-2; VDI 3842, Vibrations in piping systems.</div>
+    <div>© 2026 Mohamed Mostafa. Published on Baher Elsheikh's engineering knowledge website (<a href="https://baher-elsheikh.github.io/">baher-elsheikh.github.io</a>). Free to use; not to be copied, modified or redistributed without permission.</div>
+    <div>This tool is an aid for screening measured pipework vibration. Results must be verified by a qualified engineer before use. No warranty is given.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // ---- criteria (from the spreadsheet) ----
+  const EI = {ac:0.48017, bc:2.127612, ap:1.871083, bp:2.084547, fhf:300, xmax:1000, ymax:1000};
+  const VDI = {max:Math.pow(10,2.5), lines:[
+    {A:10, n:0.5, de:'unzulässig',    en:'Danger',                         z:'--z-da', l:'--l-1'},
+    {A:4,  n:0.5, de:'noch zulässig', en:'Correction (still permissible)', z:'--z-co', l:'--l-2'},
+    {A:2,  n:0.5, de:'brauchbar',     en:'Marginal (usable)',              z:'--z-ma', l:'--l-3'},
+    {A:1,  n:0.5, de:'Auslegung',     en:'Design',                         z:'--z-de', l:'--l-4'}],
+    below:{en:'Below design', z:'--z-bd'}};
+  const EIZ = {acc:{t:'Acceptable',s:'ok',z:'--z-acc'}, con:{t:'Concern',s:'warn',z:'--z-con'}, pro:{t:'Problem',s:'bad',z:'--z-pro'}, hf:{t:'High frequency, seek specialist advice',s:'info',z:'--z-hf'}};
+  const VDIS = ['bad','bad','warn','ok','ok'];
+  const lg = Math.log10;
+  const Vc = f => Math.pow(10,(lg(f)+EI.ac)/EI.bc);
+  const Vp = f => Math.pow(10,(lg(f)+EI.ap)/EI.bp);
+  const Vi = (L,f) => L.A*Math.pow(f,L.n);
+  function eiZone(f,v){ if(f>=EI.fhf) return 'hf'; if(v>=Vp(f)) return 'pro'; if(v>=Vc(f)) return 'con'; return 'acc'; }
+  function vdiZone(f,v){ for(let i=0;i<VDI.lines.length;i++) if(v>=Vi(VDI.lines[i],f)) return i; return 4; }
+  const vdiName = i => i<4 ? VDI.lines[i].en : VDI.below.en;
+
+  const EXAMPLE = {tag:'Example: spreadsheet test points', prep:'', sel:0, pts:[
+    {n:'EI example A',f:25,v:5},{n:'EI example B',f:25,v:20},{n:'EI example C',f:120,v:40},
+    {n:'VDI example A',f:10,v:5},{n:'VDI example B',f:10,v:25},{n:'VDI example C',f:100,v:30}]};
+  const STORE = 'pipework-vibration-inputs-v1';
+  const MAXP = 20;
+  const $ = id => document.getElementById(id);
+  let S = null;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function f(x,d){ if(typeof x==='string') return x; if(!isFinite(x)) return '—'; return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function fs(x){ if(!isFinite(x)) return '—'; const a=Math.abs(x); return f(x, a>=100?1:a>=10?2:3); }
+  const v = s => `<i>${s}</i>`;
+  function row(label, eq, sub, val, unit, d){
+    return `<tr><td class="lb">${label}</td><td class="eq">${eq||''}</td><td class="sb">${sub||''}</td><td class="v">${typeof val==='number'?(d===undefined?fs(val):f(val,d)):(val||'')}</td><td class="un">${unit||''}</td></tr>`;
+  }
+  function step(n,title,ref,rows,results,notes){
+    return `<section class="step"><h2><span class="n">${n}</span>${title}</h2><div class="ref">${ref}</div>`+
+      (rows.length?`<div class="tbl"><table>${rows.filter(Boolean).join('')}</table></div>`:'')+
+      (results||[]).map(r=>`<div class="result ${r[0]}">${r[1]}</div>`).join('')+
+      (notes||[]).map(t=>`<p class="note">${t}</p>`).join('')+`</section>`;
+  }
+  const pnum = x => { const t=parseFloat(x); return isFinite(t)?t:NaN; };
+  const valid = p => isFinite(pnum(p.f)) && isFinite(pnum(p.v)) && pnum(p.f)>0 && pnum(p.v)>=0;
+
+  // ---- inputs ----
+  function renderRows(){
+    $('ptbody').innerHTML = S.pts.map((p,i)=>`<tr class="${i===S.sel?'sel':''}" data-i="${i}"><td>${i+1}</td>`+
+      `<td><input type="text" data-k="n" value="${esc(p.n)}" aria-label="Point ${i+1} location"></td>`+
+      `<td class="cf"><input type="number" step="any" min="0" data-k="f" value="${esc(p.f)}" aria-label="Point ${i+1} peak frequency, Hz"></td>`+
+      `<td class="cv"><input type="number" step="any" min="0" data-k="v" value="${esc(p.v)}" aria-label="Point ${i+1} velocity, mm/s RMS"></td>`+
+      `<td><button type="button" class="x" data-del="${i}" aria-label="Remove point ${i+1}" ${S.pts.length<2?'disabled':''}>×</button></td></tr>`).join('');
+    $('btnAdd').disabled = S.pts.length>=MAXP;
+  }
+  function renderSel(){
+    $('sel').innerHTML = S.pts.map((p,i)=>`<option value="${i}">${i+1}. ${esc(p.n||'Point '+(i+1))}</option>`).join('');
+    $('sel').value = S.sel;
+    document.querySelectorAll('#ptbody tr').forEach(tr=>tr.classList.toggle('sel', +tr.dataset.i===S.sel));
+  }
+  function load(d){
+    S = {tag:d.tag||'', prep:d.prep||'', sel:+d.sel||0, pts:(d.pts&&d.pts.length?d.pts:[{n:'',f:'',v:''}]).slice(0,MAXP).map(p=>({n:p.n||'',f:p.f===undefined?'':p.f,v:p.v===undefined?'':p.v}))};
+    if(S.sel>=S.pts.length) S.sel=0;
+    $('tag').value=S.tag; $('prep').value=S.prep;
+    renderRows(); compute();
+  }
+
+  // ---- calculation and report ----
+  function compute(){
+    renderSel();
+    const p = S.pts[S.sel], ok = valid(p);
+    const fq = pnum(p.f), vel = pnum(p.v);
+    document.querySelectorAll('#ptbody tr').forEach((tr,i)=>{ const q=S.pts[i];
+      tr.querySelector('[data-k=f]').classList.toggle('need', !(pnum(q.f)>0));
+      tr.querySelector('[data-k=v]').classList.toggle('need', !(pnum(q.v)>=0)); });
+    const nm = (q,i) => esc(q.n || 'Point '+(i+1));
+    let out='';
+    const ez = ok?eiZone(fq,vel):null, vz = ok?vdiZone(fq,vel):null;
+    const vc = ok?Vc(fq):NaN, vp = ok?Vp(fq):NaN;
+
+    out += step(1,'Measured point',`Point ${S.sel+1}: ${nm(p,S.sel)}`,[
+      row('Peak frequency', v('f'), 'entered', ok?fq:'—', 'Hz'),
+      row('Vibration velocity at the peak', v('V'), 'entered, RMS', ok?vel:'—', 'mm/s'),
+      row('Log of the frequency', `log<sub>10</sub> ${v('f')}`, ok?`log<sub>10</sub> ${fs(fq)}`:'', ok?lg(fq):'—', '', 4)
+    ], ok?[]:[['bad','Enter a peak frequency above 0 Hz and a velocity of 0 or more for this point.']]);
+
+    const eiRows = [
+      row('Concern line constants', `${v('a')}<sub>c</sub>`, 'Figure T7-2 equation', EI.ac, '', 5),
+      row('', `${v('b')}<sub>c</sub>`, '', EI.bc, '', 6),
+      row('Concern line, log', `log<sub>10</sub> ${v('V')}<sub>c</sub> = (log<sub>10</sub> ${v('f')} + ${v('a')}<sub>c</sub>) / ${v('b')}<sub>c</sub>`, ok?`(${f(lg(fq),4)} + ${EI.ac}) / ${EI.bc}`:'', ok?lg(vc):'—', '', 4),
+      row('Concern line', `${v('V')}<sub>c</sub>`, ok?`10<sup>${f(lg(vc),4)}</sup>`:'', vc, 'mm/s'),
+      row('Problem line constants', `${v('a')}<sub>p</sub>`, 'Figure T7-2 equation', EI.ap, '', 6),
+      row('', `${v('b')}<sub>p</sub>`, '', EI.bp, '', 6),
+      row('Problem line, log', `log<sub>10</sub> ${v('V')}<sub>p</sub> = (log<sub>10</sub> ${v('f')} + ${v('a')}<sub>p</sub>) / ${v('b')}<sub>p</sub>`, ok?`(${f(lg(fq),4)} + ${EI.ap}) / ${EI.bp}`:'', ok?lg(vp):'—', '', 4),
+      row('Problem line', `${v('V')}<sub>p</sub>`, ok?`10<sup>${f(lg(vp),4)}</sup>`:'', vp, 'mm/s'),
+      row('Velocity / concern line', `${v('V')} / ${v('V')}<sub>c</sub>`, ok?`${fs(vel)} / ${fs(vc)}`:'', ok?vel/vc:'—', '', 2),
+      row('Velocity / problem line', `${v('V')} / ${v('V')}<sub>p</sub>`, ok?`${fs(vel)} / ${fs(vp)}`:'', ok?vel/vp:'—', '', 2),
+      row('Frequency limit of the chart', `${v('f')} &lt; ${EI.fhf} Hz`, ok?`${fs(fq)} ${fq<EI.fhf?'&lt;':'≥'} ${EI.fhf}`:'', ok?(fq<EI.fhf?'within':'above'):'—', '')
+    ];
+    let eiRes = [];
+    if(ok){
+      const t = {acc:`Acceptable: ${fs(vel)} mm/s is below the concern line (${fs(vc)} mm/s) at ${fs(fq)} Hz.`,
+        con:`Concern: ${fs(vel)} mm/s is at or above the concern line (${fs(vc)} mm/s) and below the problem line (${fs(vp)} mm/s). Carry out a more detailed assessment or monitor.`,
+        pro:`Problem: ${fs(vel)} mm/s is at or above the problem line (${fs(vp)} mm/s). Corrective action is needed.`,
+        hf:`High frequency: ${fs(fq)} Hz is at or above ${EI.fhf} Hz, outside the range of Figure T7-2. Seek specialist advice.`}[ez];
+      eiRes = [[EIZ[ez].s==='info'?'warn':EIZ[ez].s, t]];
+    }
+    out += step(2,'EI pipework vibration criteria','Energy Institute guidelines, Figure T7-2: log<sub>10</sub> <i>V</i> = (log<sub>10</sub> <i>f</i> + <i>a</i>) / <i>b</i>, <i>V</i> in mm/s RMS, <i>f</i> in Hz', eiRows, eiRes,
+      ['A point on a line is placed in the higher zone. Above 300 Hz the chart does not apply.']);
+
+    const vRows = VDI.lines.map((L,i)=>row(`Line ${i+1}: ${L.de}`, `${v('V')}<sub>${i+1}</sub> = ${L.A} · ${v('f')}<sup>${L.n}</sup>`, ok?`${L.A} × ${fs(fq)}<sup>${L.n}</sup>`:'', ok?Vi(L,fq):'—', 'mm/s'));
+    let vRes = [];
+    if(ok){
+      const zn = vdiName(vz);
+      const desc = vz===0 ? `at or above line 1 (${fs(Vi(VDI.lines[0],fq))} mm/s)` :
+        vz===4 ? `below line 4 (${fs(Vi(VDI.lines[3],fq))} mm/s)` :
+        `between line ${vz+1} (${fs(Vi(VDI.lines[vz],fq))} mm/s) and line ${vz} (${fs(Vi(VDI.lines[vz-1],fq))} mm/s)`;
+      vRes = [[VDIS[vz], `${zn}: ${fs(vel)} mm/s is ${desc} at ${fs(fq)} Hz.`]];
+      if(fq>VDI.max || vel>VDI.max) vRes.push(['warn', `The point is outside the chart range (1 to ${f(VDI.max,0)} Hz and mm/s); the lines are extended beyond the figure.`]);
+    }
+    out += step(3,'VDI 3842 vibration velocity guide curves','Boundary lines <i>V</i> = <i>A</i> · <i>f</i><sup><i>n</i></sup>, read off the VDI 3842 figure; the zone is named by the line below it', vRows, vRes,
+      ['Zones: above line 1 Danger; lines 2 to 1 Correction (still permissible); lines 3 to 2 Marginal (usable); lines 4 to 3 Design; below line 4 Below design. The lines are approximate.']);
+
+    const all = S.pts.map((q,i)=>{ if(!valid(q)) return `<tr data-i="${i}" class="${i===S.sel?'sel':''}"><td>${i+1}</td><td>${nm(q,i)}</td><td colspan="4" style="color:var(--steel)">incomplete</td></tr>`;
+      const F=pnum(q.f), V=pnum(q.v), e=eiZone(F,V), z=vdiZone(F,V);
+      return `<tr data-i="${i}" class="${i===S.sel?'sel':''}"><td>${i+1}</td><td>${nm(q,i)}</td><td class="v">${fs(F)}</td><td class="v">${fs(V)}</td><td><span class="tag ${EIZ[e].s}">${e==='hf'?'High freq.':EIZ[e].t}</span></td><td><span class="tag ${VDIS[z]}">${vdiName(z)}</span></td></tr>`; });
+    out += `<section class="step"><h2><span class="n">4</span>All measured points</h2><div class="ref">Click a row to show that point in steps 1 to 3</div>`+
+      `<div class="tbl"><table class="all"><thead><tr><th>#</th><th>Point / location</th><th style="text-align:right">f, Hz</th><th style="text-align:right">V, mm/s</th><th>EI</th><th>VDI 3842</th></tr></thead><tbody id="allbody">${all.join('')}</tbody></table></div></section>`;
+    $('report').innerHTML = out;
+
+    // verdict
+    const st=$('vState');
+    if(!ok){ st.textContent='Enter the measured point'; st.className='state'; $('vSub').textContent=''; $('vChips').innerHTML=''; $('sumtab').innerHTML=''; }
+    else {
+      st.textContent = `EI: ${ez==='hf'?'High frequency':EIZ[ez].t}  |  VDI 3842: ${vdiName(vz)}`;
+      const sev = ['ok','info','warn','bad'], ws = Math.max(sev.indexOf(EIZ[ez].s), sev.indexOf(VDIS[vz]));
+      st.className = 'state '+(['ok','warn','warn','bad'][ws]);
+      $('vSub').innerHTML = `${esc(S.tag||'Survey')}: point ${S.sel+1}, ${nm(p,S.sel)}, ${fs(vel)} mm/s RMS at ${fs(fq)} Hz.`;
+      const cnt = {acc:0,con:0,pro:0,hf:0}; let nv=0; S.pts.forEach(q=>{ if(valid(q)){ nv++; cnt[eiZone(pnum(q.f),pnum(q.v))]++; } });
+      $('vChips').innerHTML = `<span class="chip ${EIZ[ez].s}">EI ${ez==='hf'?'above 300 Hz':EIZ[ez].t}</span><span class="chip ${VDIS[vz]}">VDI ${vdiName(vz)}</span>`+
+        `<span class="chip info">${nv} point${nv===1?'':'s'}: ${cnt.pro} Problem, ${cnt.con} Concern${cnt.hf?', '+cnt.hf+' above 300 Hz':''}</span>`;
+      $('sumtab').innerHTML = `<tr><td class="lb"><strong>Limits at ${fs(fq)} Hz</strong></td><td class="eq"></td><td class="v">mm/s RMS</td></tr>`+
+        `<tr><td class="lb">EI concern line</td><td class="eq">${v('V')}<sub>c</sub></td><td class="v">${fs(vc)}</td></tr>`+
+        `<tr><td class="lb">EI problem line</td><td class="eq">${v('V')}<sub>p</sub></td><td class="v">${fs(vp)}</td></tr>`+
+        VDI.lines.map((L,i)=>`<tr><td class="lb">VDI line ${i+1} (${L.de})</td><td class="eq">${v('V')}<sub>${i+1}</sub></td><td class="v">${fs(Vi(L,fq))}</td></tr>`).join('')+
+        `<tr><td class="lb"><strong>Measured</strong></td><td class="eq">${v('V')}</td><td class="v">${fs(vel)}</td></tr>`;
+    }
+    $('allbody').querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>{ S.sel=+tr.dataset.i; compute(); }));
+    draw();
+    $('printhead').textContent = `${S.tag||''}  ${S.prep?'Prepared by: '+S.prep:''}`;
+    try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){}
+  }
+
+  // ---- charts ----
+  const X0=58, X1=546, Y0=12, Y1=372, W=560, H=420;
+  const CH = {
+    EI:  {xmax:EI.xmax, ymax:EI.ymax},
+    VDI: {xmax:VDI.max, ymax:VDI.max}
+  };
+  const mk = c => ({ sx:x=>X0+(X1-X0)*lg(x)/lg(c.xmax), sy:y=>Y1-(Y1-Y0)*lg(y)/lg(c.ymax),
+    ix:px=>Math.pow(10,(px-X0)/(X1-X0)*lg(c.xmax)), iy:py=>Math.pow(10,(Y1-py)/(Y1-Y0)*lg(c.ymax)) });
+  function axes(c,t,col){
+    let s=`<rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}" fill="none" stroke="${col('--rule')}"/>`;
+    const dec = (max, fn) => { for(let d=1; d<=max*1.0001; d*=10){ for(let m=1;m<10;m++){ const x=d*m; if(x>max*1.0001) break; fn(x, m===1); } } };
+    dec(c.xmax,(x,maj)=>{ const X=t.sx(x); s+=`<line x1="${X}" y1="${Y0}" x2="${X}" y2="${Y1}" stroke="${col('--steel')}" stroke-opacity="${maj?0.45:0.15}" stroke-width="${maj?0.8:0.6}"/>`; if(maj) s+=`<text x="${X}" y="${Y1+15}" text-anchor="middle">${x}</text>`; });
+    dec(c.ymax,(y,maj)=>{ const Y=t.sy(y); s+=`<line x1="${X0}" y1="${Y}" x2="${X1}" y2="${Y}" stroke="${col('--steel')}" stroke-opacity="${maj?0.45:0.15}" stroke-width="${maj?0.8:0.6}"/>`; if(maj) s+=`<text x="${X0-6}" y="${Y+4}" text-anchor="end">${y}</text>`; });
+    if(Math.abs(c.xmax-1000)>1){ s+=`<text x="${X1}" y="${Y1+15}" text-anchor="middle">${f(c.xmax,0)}</text><text x="${X0-6}" y="${Y0+4}" text-anchor="end">${f(c.ymax,0)}</text>`; }
+    s+=`<text x="${(X0+X1)/2}" y="${Y1+36}" text-anchor="middle">Peak frequency f (Hz)</text>`;
+    s+=`<text transform="translate(16 ${(Y0+Y1)/2}) rotate(-90)" text-anchor="middle">Velocity V (mm/s RMS)</text>`;
+    return s;
+  }
+  const curve = (fn, f0, f1, n) => { const a=[]; for(let i=0;i<=n;i++){ const x=Math.pow(10, lg(f0)+(lg(f1)-lg(f0))*i/n); a.push([x, fn(x)]); } return a; };
+  const poly = (t, pts, fill) => `<path d="M${pts.map(p=>`${t.sx(p[0]).toFixed(1)},${t.sy(Math.max(p[1],1e-3)).toFixed(1)}`).join(' L')} Z" fill="${fill}"/>`;
+  const pline = (t, pts, stroke, w, dash) => `<path d="M${pts.map(p=>`${t.sx(p[0]).toFixed(1)},${t.sy(p[1]).toFixed(1)}`).join(' L')}" fill="none" stroke="${stroke}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+  const sevCol = (s,col) => col(s==='ok'?'--ok':s==='warn'?'--warn':s==='bad'?'--bad':'--steel');
+
+  function points(t, c, zoneOf, col, id){
+    let s='', off=0;
+    S.pts.forEach((q,i)=>{ if(!valid(q)) return; const F=pnum(q.f), V=pnum(q.v);
+      if(F<1||F>c.xmax||V<1||V>c.ymax){ off++; return; }
+      const x=t.sx(F), y=t.sy(V), sel=i===S.sel, fill=sevCol(zoneOf(F,V),col);
+      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sel?7.5:5}" fill="${fill}" stroke="${col('--panel')}" stroke-width="${sel?2.5:1.5}" data-p="${i}" style="cursor:pointer"/>`;
+      const right = x < X1-90;
+      s+=`<text x="${(x+(right?10:-10)).toFixed(1)}" y="${(y-(sel?9:7)).toFixed(1)}" class="pl" text-anchor="${right?'start':'end'}"${sel?'':' style="font-weight:500;font-size:10.5px"'}>${sel?esc(q.n||('Point '+(i+1))):(i+1)}</text>`;
+    });
+    if(off) s+=`<text x="${X1-6}" y="${Y0+14}" text-anchor="end">${off} point${off>1?'s':''} outside this chart</text>`;
+    return s;
+  }
+
+  function draw(){
+    const cs=getComputedStyle(document.documentElement), col=n=>cs.getPropertyValue(n).trim();
+    const clip = id => `<defs><clipPath id="${id}"><rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${Y1-Y0}"/></clipPath></defs>`;
+    // EI
+    { const c=CH.EI, t=mk(c), fh=EI.fhf, lo=0.5, hi=c.ymax*2;
+      const cc=curve(Vc,1,fh,30), pc=curve(Vp,1,fh,30);
+      let s=clip('clE')+`<g clip-path="url(#clE)">`;
+      s+=poly(t,[[1,lo],...cc,[fh,lo]],col('--z-acc'));
+      s+=poly(t,[...cc,...pc.slice().reverse()],col('--z-con'));
+      s+=poly(t,[...pc,[fh,hi],[1,hi]],col('--z-pro'));
+      s+=poly(t,[[fh,lo],[c.xmax,lo],[c.xmax,hi],[fh,hi]],col('--z-hf'));
+      s+=`</g>`+axes(c,t,col)+`<g clip-path="url(#clE)">`;
+      s+=pline(t,cc,col('--l-con'),2)+pline(t,pc,col('--l-pro'),2);
+      s+=`<line x1="${t.sx(fh)}" y1="${Y0}" x2="${t.sx(fh)}" y2="${Y1}" stroke="${col('--steel')}" stroke-width="1.4" stroke-dasharray="6 4"/>`;
+      s+=`<text x="${t.sx(60)}" y="${t.sy(3)}" class="zl" text-anchor="middle">Acceptable</text>`+
+         `<text x="${t.sx(60)}" y="${t.sy(Math.sqrt(Vc(60)*Vp(60)))+4}" class="zl" text-anchor="middle">Concern</text>`+
+         `<text x="${t.sx(40)}" y="${t.sy(250)}" class="zl" text-anchor="middle">Problem</text>`+
+         `<text transform="translate(${t.sx(560)} ${t.sy(30)}) rotate(-90)" class="zl" text-anchor="middle" style="font-size:11.5px">300 Hz and above: seek specialist advice</text>`+
+         `<text x="${t.sx(1.6)}" y="${t.sy(Vc(1.6))-6}" class="ll" fill="${col('--l-con')}">Concern line</text>`+
+         `<text x="${t.sx(1.6)}" y="${t.sy(Vp(1.6))-6}" class="ll" fill="${col('--l-pro')}">Problem line</text>`;
+      s+=`</g>`+points(t,c,(F,V)=>EIZ[eiZone(F,V)].s,col)+`<g class="cross"></g>`;
+      $('cEI').innerHTML=s;
+      $('lgEI').innerHTML=['acc','con','pro','hf'].map(k=>`<span><i style="background:${col(EIZ[k].z)}"></i>${k==='hf'?'300 Hz and above':EIZ[k].t}</span>`).join('');
+    }
+    // VDI
+    { const c=CH.VDI, t=mk(c), lo=0.5, hi=c.ymax*2, xm=c.xmax*1.01;
+      const L=VDI.lines.map(l=>curve(x=>Vi(l,x),1,xm,20));
+      let s=clip('clV')+`<g clip-path="url(#clV)">`;
+      s+=poly(t,[[1,lo],...L[3],[xm,lo]],col(VDI.below.z));
+      for(let i=3;i>=1;i--) s+=poly(t,[...L[i],...L[i-1].slice().reverse()],col(VDI.lines[i].z));
+      s+=poly(t,[...L[0],[xm,hi],[1,hi]],col(VDI.lines[0].z));
+      s+=`</g>`+axes(c,t,col)+`<g clip-path="url(#clV)">`;
+      VDI.lines.forEach((l,i)=>{ s+=pline(t,L[i],col(l.l),1.8); });
+      const fx=3.6, mid=(a,b)=>Math.sqrt(a*b);
+      const lv=VDI.lines.map(l=>Vi(l,fx));
+      [['Danger',mid(lv[0],c.ymax)],['Correction',mid(lv[0],lv[1])],['Marginal',mid(lv[1],lv[2])],['Design',mid(lv[2],lv[3])],['Below design',mid(lv[3],1)]]
+        .forEach(([tx,y])=>{ s+=`<text x="${t.sx(fx)}" y="${t.sy(y)+4}" class="zl" text-anchor="middle">${tx}</text>`; });
+      VDI.lines.forEach((l,i)=>{ const x=290, y=Vi(l,x); s+=`<text x="${t.sx(x)}" y="${t.sy(y)+14}" class="ll" fill="${col(l.l)}" text-anchor="end">${i+1}: ${l.de}</text>`; });
+      s+=`</g>`+points(t,c,(F,V)=>VDIS[vdiZone(F,V)],col)+`<g class="cross"></g>`;
+      $('cVDI').innerHTML=s;
+      $('lgVDI').innerHTML=[[VDI.below.z,'Below design'],...VDI.lines.slice().reverse().map(l=>[l.z,l.en])].map(([z,tx])=>`<span><i style="background:${col(z)}"></i>${tx}</span>`).join('');
+    }
+  }
+
+  function svgXY(svg, ev){ const r=svg.getBoundingClientRect(); return [(ev.clientX-r.left)*W/r.width, (ev.clientY-r.top)*H/r.height]; }
+  function hover(key, ev){
+    const svg=$('c'+key), [px,py]=svgXY(svg,ev), c=CH[key], t=mk(c), cr=svg.querySelector('.cross');
+    if(px<X0||px>X1||py<Y0||py>Y1){ if(cr) cr.innerHTML=''; return; }
+    const F=t.ix(px), V=t.iy(py);
+    let txt;
+    if(key==='EI'){ const z=eiZone(F,V); txt=`f ${fs(F)} Hz, V ${fs(V)} mm/s: <strong>${EIZ[z].t}</strong>. Concern line ${fs(Vc(F))}, problem line ${fs(Vp(F))} mm/s.`; }
+    else { const z=vdiZone(F,V); txt=`f ${fs(F)} Hz, V ${fs(V)} mm/s: <strong>${vdiName(z)}</strong>. Lines 1 to 4: ${VDI.lines.map(l=>fs(Vi(l,F))).join(', ')} mm/s.`; }
+    $('r'+key).innerHTML=txt;
+    const col=getComputedStyle(document.documentElement).getPropertyValue('--steel').trim();
+    if(cr) cr.innerHTML=`<line x1="${px}" y1="${Y0}" x2="${px}" y2="${Y1}" stroke="${col}" stroke-width="0.7" stroke-dasharray="2 3"/><line x1="${X0}" y1="${py}" x2="${X1}" y2="${py}" stroke="${col}" stroke-width="0.7" stroke-dasharray="2 3"/>`;
+  }
+  const r3 = x => +x.toPrecision(3);
+  function click(key, ev){
+    const tg=ev.target.closest('[data-p]');
+    if(tg){ S.sel=+tg.dataset.p; compute(); return; }
+    const svg=$('c'+key), [px,py]=svgXY(svg,ev), t=mk(CH[key]);
+    if(px<X0||px>X1||py<Y0||py>Y1) return;
+    const p=S.pts[S.sel]; p.f=r3(t.ix(px)); p.v=r3(t.iy(py));
+    renderRows(); compute();
+  }
+  ['EI','VDI'].forEach(k=>{ const svg=$('c'+k);
+    svg.addEventListener('pointermove',e=>hover(k,e));
+    svg.addEventListener('pointerleave',()=>{ const cr=svg.querySelector('.cross'); if(cr) cr.innerHTML=''; });
+    svg.addEventListener('click',e=>click(k,e)); });
+
+  $('ptbody').addEventListener('input',e=>{ const tr=e.target.closest('tr'), k=e.target.dataset.k; if(!tr||!k) return; S.pts[+tr.dataset.i][k]=e.target.value; compute(); });
+  $('ptbody').addEventListener('focusin',e=>{ const tr=e.target.closest('tr'); if(tr && +tr.dataset.i!==S.sel){ S.sel=+tr.dataset.i; compute(); } });
+  $('ptbody').addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b||S.pts.length<2) return; const i=+b.dataset.del; S.pts.splice(i,1); if(S.sel>=S.pts.length) S.sel=S.pts.length-1; else if(S.sel>i) S.sel--; renderRows(); compute(); });
+  $('btnAdd').addEventListener('click',()=>{ if(S.pts.length>=MAXP) return; S.pts.push({n:'',f:'',v:''}); S.sel=S.pts.length-1; renderRows(); compute(); const ins=$('ptbody').querySelectorAll('tr'); ins[ins.length-1].querySelector('input').focus(); });
+  $('sel').addEventListener('change',()=>{ S.sel=+$('sel').value; compute(); });
+  $('tag').addEventListener('input',()=>{ S.tag=$('tag').value; compute(); });
+  $('prep').addEventListener('input',()=>{ S.prep=$('prep').value; compute(); });
+  $('btnExample').addEventListener('click',()=>load(JSON.parse(JSON.stringify(EXAMPLE))));
+  $('btnClear').addEventListener('click',()=>load({tag:'',prep:'',sel:0,pts:[{n:'',f:'',v:''}]}));
+  $('btnHow').addEventListener('click',()=>$('howto').scrollIntoView({behavior:'smooth'}));
+  $('btnPrint').addEventListener('click',()=>window.print());
+  if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+
+  let saved=null; try{ saved=JSON.parse(localStorage.getItem(STORE)); }catch(e){}
+  load(saved&&saved.pts?saved:JSON.parse(JSON.stringify(EXAMPLE)));
+})();
+</script>
+</body>
+</html>
