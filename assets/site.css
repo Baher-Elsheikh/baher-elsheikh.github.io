@@ -311,3 +311,13 @@ a.card,a.area{color:var(--ink)}
 .beta-bar a{color:var(--accent)}
 .beta-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--panel,#fff);background:var(--brass,#8A6320);border-radius:3px;padding:1px 7px;margin-right:6px;vertical-align:1px}
 @media print{.beta-bar{display:none}}
+
+/* Colour accents for section heads (Dec 2026) */
+.sec-head{border-left:4px solid var(--brass);padding:9px 14px;background:linear-gradient(90deg,var(--accent-soft),transparent 80%);border-radius:0 6px 6px 0;margin-bottom:12px}
+.sec-head h2{color:var(--accent)}
+.kblock .head{border-left:4px solid var(--brass);padding:8px 12px;background:linear-gradient(90deg,var(--accent-soft),transparent 85%);border-radius:0 6px 6px 0}
+.kblock .head h2{color:var(--accent)}
+.panel h2{color:var(--accent);border-bottom:2px solid var(--brass-soft);padding-bottom:6px}
+.card{border-top:3px solid var(--accent)}
+.card.is-soon{border-top-color:var(--rule)}
+.area{border-top:3px solid var(--accent)}

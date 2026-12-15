@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>API 579-1 Part 4 General Metal Loss Calculator | Level 1 and Level 2 FFS</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="description" content="Free online fitness-for-service calculator for general metal loss to API 579-1/ASME FFS-1 Part 4, Level 1 and Level 2: point thickness readings or critical thickness profiles, cylindrical shells and straight B31.3 pipe, MAWPr and remaining life. Step-by-step equations and PDF output.">
+<meta name="keywords" content="API 579 Part 4 calculator, general metal loss assessment, fitness for service calculator, FFS Level 1, FFS Level 2, critical thickness profile, MAWPr, RSFa, remaining life API 579">
+<meta name="author" content="Baher Elsheikh, Mohsin Shaikh">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://baher-elsheikh.github.io/calculators/api579-general-metal-loss/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baher-elsheikh.github.io/calculators/api579-general-metal-loss/">
+<meta property="og:title" content="API 579-1 Part 4 General Metal Loss Calculator, Level 1 and Level 2">
+<meta property="og:description" content="Free general metal loss fitness-for-service assessment for cylinders and straight pipe: PTR or CTP, MAWPr and remaining life, step by step. Prepared by Baher Elsheikh and Mohsin Shaikh.">
+<meta property="og:image" content="https://baher-elsheikh.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"API 579-1 Part 4 General Metal Loss Calculator","url":"https://baher-elsheikh.github.io/calculators/api579-general-metal-loss/","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Level 1 and Level 2 general metal loss assessment to API 579-1/ASME FFS-1 Part 4 for cylindrical shells and straight pipe: point readings or critical thickness profiles, MAWPr and remaining life.","author":[{"@type":"Person","name":"Baher Elsheikh","sameAs":["https://www.linkedin.com/in/baher-elsheikh/","https://www.youtube.com/@baherelsheikh4942"]},{"@type":"Person","name":"Mohsin Shaikh","sameAs":["https://www.linkedin.com/in/mohsin-shaikh-45b437137/"]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0F5; --panel:#FFFFFF; --ink:#121A30; --steel:#545E74; --rule:#CDD2DE;
+  --accent:#14245E; --accent-soft:#E1E5F2; --ok:#1E7A4C; --ok-soft:#DDF0E5;
+  --bad:#AE2A1F; --bad-soft:#F7DEDA; --warn:#8A5A00; --warn-soft:#F6EAD0;
+  --field:#F7F8FB; --wall:#7E8E98; --tol:#B9C4CA;
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1424; --panel:#171E33; --ink:#E6EAF5; --steel:#9AA4BE; --rule:#2A3352;
+    --accent:#A9B8EE; --accent-soft:#1D2648; --ok:#5CC48E; --ok-soft:#163427;
+    --bad:#F08A7E; --bad-soft:#3E1D1A; --warn:#E3B65A; --warn-soft:#3A2E14;
+    --field:#11172A; --wall:#6E808B; --tol:#3F4E57; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1424; --panel:#171E33; --ink:#E6EAF5; --steel:#9AA4BE; --rule:#2A3352;
+  --accent:#A9B8EE; --accent-soft:#1D2648; --ok:#5CC48E; --ok-soft:#163427;
+  --bad:#F08A7E; --bad-soft:#3E1D1A; --warn:#E3B65A; --warn-soft:#3A2E14;
+  --field:#11172A; --wall:#6E808B; --tol:#3F4E57; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
+header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+h1{font-family:var(--math);font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0;letter-spacing:-.01em}
+.home{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;margin-bottom:14px}
+.home img{height:40px;width:auto}
+.topnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:14px}
+.topnav .home{margin-bottom:0}
+.navlinks{display:inline-flex;gap:14px;font-size:14.5px}
+.navlinks a{color:var(--accent);text-decoration:none;font-weight:500}
+.navlinks a:hover{text-decoration:underline}
+@media print{.topnav{display:none}}
+.home:hover span{color:var(--accent)}
+.lg-dark{display:none}
+.f input:disabled,.f select:disabled{opacity:.45}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lg-light{display:none}:root:not([data-theme="light"]) .lg-dark{display:inline}}
+:root[data-theme="dark"] .lg-light{display:none}
+:root[data-theme="dark"] .lg-dark{display:inline}
+.basis{color:var(--steel);font-size:13.5px;margin-top:8px;max-width:70ch}
+.byline{font-size:14px;margin-top:10px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.byline .links{display:inline-flex;gap:12px}
+.byline a,footer a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.byline a:hover,footer a:hover{text-decoration-thickness:2px}
+@media print{.byline a::after{content:" (" attr(href) ")";font-weight:400;color:var(--steel)}}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 14px var(--sans);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* verdict + wall gauge */
+.verdict{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:22px 24px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,1.6fr);gap:20px 32px;align-items:center;margin-bottom:22px}
+.verdict .state{font-family:var(--math);font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.verdict .state.ok{color:var(--ok)} .verdict .state.bad{color:var(--bad)}
+.verdict .sub{color:var(--steel);margin-top:6px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid transparent}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.info{background:var(--accent-soft);color:var(--accent)}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge text{font-family:var(--sans);font-size:11px;fill:var(--steel);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.gauge .lab{fill:var(--ink);font-weight:500}
+.gcap{font-size:12px;color:var(--steel);margin-top:4px}
+
+/* layout */
+.cols{display:grid;grid-template-columns:380px minmax(0,1fr);gap:22px;align-items:start}
+aside.inputs{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:6px 18px 18px;position:sticky;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 24px - env(safe-area-inset-top,0px));overflow:auto}
+fieldset{border:0;border-top:1px solid var(--rule);margin:14px 0 0;padding:12px 0 0}
+fieldset:first-of-type{border-top:0}
+legend{font-weight:600;font-size:14px;padding:0}
+.f{display:grid;grid-template-columns:1fr 112px 46px;gap:6px;align-items:center;margin-top:7px}
+.f.wide{grid-template-columns:1fr 1.4fr}
+.f label{font-size:13px;color:var(--ink)}
+.f label i{font-family:var(--math);font-size:15px}
+.f .u{font-size:12px;color:var(--steel)}
+input,select{font:14px var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:5px;padding:5px 7px;width:100%;font-variant-numeric:tabular-nums}
+input[type=number]{text-align:right}
+input:disabled{opacity:.6}
+input.need{background:#FFF7D6;border-color:#D9B84A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) input.need{background:#33290F;border-color:#7A6420}}
+:root[data-theme="dark"] input.need{background:#33290F;border-color:#7A6420}
+.hint{font-size:12px;color:var(--steel);margin:4px 0 0;line-height:1.4}
+
+/* calculation report */
+main.report{display:flex;flex-direction:column;gap:18px;min-width:0}
+section.step{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 20px 12px}
+.step h2{font-size:17px;font-weight:600;margin:0;display:flex;gap:10px;align-items:baseline}
+.step h2 .n{font-family:var(--math);color:var(--accent);font-size:20px;min-width:1.2em}
+.step .ref{color:var(--steel);font-size:12.5px;margin:2px 0 8px 32px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td{padding:7px 8px;border-top:1px solid var(--rule);vertical-align:baseline}
+td.lb{width:30%;color:var(--ink)}
+td.eq{font-family:var(--math);font-size:15.5px;white-space:nowrap}
+td.sb{font-family:var(--math);font-size:15px;color:var(--steel);white-space:nowrap}
+td.v{text-align:right;font-weight:600;white-space:nowrap}
+td.v small{display:block;font-weight:400;color:var(--steel);font-size:12px}
+td.un{color:var(--steel);font-size:12.5px;white-space:nowrap;width:44px}
+.result{margin:10px 0 4px;padding:9px 12px;border-radius:6px;font-weight:500;font-size:14px}
+.result.ok{background:var(--ok-soft);color:var(--ok)} .result.bad{background:var(--bad-soft);color:var(--bad)}
+.result.warn{background:var(--warn-soft);color:var(--warn)} .result.info{background:var(--accent-soft);color:var(--accent)}
+.note{font-size:12.5px;color:var(--steel);margin:6px 0 0}
+.schtbl td{text-align:center;font-size:12.5px;padding:5px 4px}
+.schtbl td.sel{outline:2px solid var(--accent);font-weight:600}
+.schtbl td.okc{background:var(--ok-soft);color:var(--ok)} .schtbl td.badc{color:var(--steel)}
+.schtbl th{font-size:12px;font-weight:600;padding:5px 4px;border-bottom:1px solid var(--rule)}
+
+/* how to use */
+section.howto{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 22px 14px;margin-top:22px}
+.howto h2{font-family:var(--math);font-weight:600;font-size:24px;margin:0 0 4px}
+.howto h3{font-size:15px;font-weight:600;margin:18px 0 6px}
+.howto p,.howto li{font-size:14px;max-width:85ch}
+.howto ol,.howto ul{padding-left:22px;margin:6px 0}
+.howto li{margin:5px 0}
+.howto .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 32px}
+
+footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:6px}
+.printhead{display:none}
+
+@media (max-width:980px){
+  .cols{grid-template-columns:1fr}
+  aside.inputs{position:static;max-height:none}
+  .verdict{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:18px 14px 36px}
+  td.eq,td.sb{white-space:normal}
+  td.lb{width:auto}
+  .howto{padding:16px 14px 12px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .verdict .state{transition:color .25s}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff}
+  body{font-size:11px}
+  .actions,.noprint{display:none!important}
+  .cols{grid-template-columns:1fr}
+  aside.inputs{position:static;max-height:none;border:0;padding:0}
+  section.step,.verdict{break-inside:avoid;border-color:#999}
+  .printhead{display:block;font-size:11px;margin-bottom:8px}
+  input,select{border:0;background:none;padding:0}
+}
+</style>
+<style>
+.gauge svg text{font:11px var(--sans);fill:var(--steel)}
+textarea{font:13px var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:5px;padding:6px 7px;width:100%;min-height:74px;resize:vertical;font-variant-numeric:tabular-nums;box-sizing:border-box}
+textarea.need{background:#FFF7D6;border-color:#D9B84A}
+.f.wide2{grid-template-columns:1fr}
+.yn{display:grid;grid-template-columns:1fr 72px;gap:6px;align-items:center;margin-top:7px}
+.yn label{font-size:13px}
+.actions select{width:auto;font-size:13px;padding:6px 7px}
+.ctptbl{border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.ctptbl td,.ctptbl th{border:1px solid var(--rule);padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums}
+.ctptbl th{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.ctptbl td.mn{background:var(--warn-soft);font-weight:600}
+section.step td.eq,section.step td.sb{white-space:normal} section.step td.eq{min-width:150px}
+.bg .figwrap{margin:10px 0 18px;overflow-x:auto}
+.bg svg.fig{width:100%;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+.bg svg.flow{max-width:760px}
+.bg figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.fig .ft{font-size:14px;font-weight:600;fill:var(--accent)} .fig .fs{font-size:11px;fill:var(--steel)} .fig .lab{font-size:11px;fill:var(--ink);font-weight:600}
+.fig .val{font-size:9.5px;fill:#121A30} .fig circle.mn{stroke:var(--bad);stroke-width:2.5}
+.fig .pl{stroke:var(--rule);stroke-width:1} .fig .ax{stroke:var(--steel);stroke-width:1.2} .fig .arh{fill:var(--steel)}
+.fig .patch{fill:var(--warn-soft);stroke:var(--warn);stroke-dasharray:4 3;opacity:.8}
+.fig .box{fill:var(--field);stroke:var(--rule)} .fig .nom{stroke:var(--steel);stroke-dasharray:5 4}
+.fig .area{fill:var(--accent-soft)} .fig .prof{fill:none;stroke:var(--accent);stroke-width:2} .fig .pt{fill:var(--accent)}
+.fig .win{fill:var(--ok-soft);stroke:var(--ok);stroke-dasharray:3 3;opacity:.7} .fig .mnt{fill:var(--bad);font-weight:600}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+.nomtbl{border-collapse:collapse;width:100%;font-size:13.5px}
+.nomtbl th{text-align:left;background:var(--accent-soft);color:var(--accent);padding:6px 8px}
+.nomtbl td{border-top:1px solid var(--rule);padding:5px 8px;vertical-align:top}
+.nomtbl td.sy{font-family:var(--math);font-size:15px;white-space:nowrap} .nomtbl td.un{color:var(--steel);white-space:nowrap}
+@media print{.bg{break-before:page}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--steel);margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+@media (max-width:560px){
+  section.step .tbl table:not(.ctptbl) tr{display:grid;grid-template-columns:1fr auto auto;column-gap:6px;border-bottom:1px solid var(--rule);padding:6px 0}
+  section.step .tbl table:not(.ctptbl) td{border:0;padding:1px 2px}
+  section.step td.lb{grid-column:1/-1;width:auto;font-weight:500}
+  section.step td.eq{grid-column:1/-1;white-space:normal}
+  section.step td.sb{white-space:normal}
+  section.step td.un{width:auto;font-size:11.5px}
+}
+</style>
+<style id="accent-2026">
+section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
+section.step h2 .n{color:var(--accent)}
+legend{color:var(--accent)}
+.howto h2,.howto h3{color:var(--accent)}
+.verdict{border-top:4px solid var(--accent)}
+@media print{section.step h2{background:none;border-bottom:1px solid #999;margin:0 0 6px;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <nav class="topnav" aria-label="Site"><a class="home" href="../../"><img class="lg-light" src="../../assets/gear-light.png" alt=""><img class="lg-dark" src="../../assets/gear-dark.png" alt=""><span>Baher Elsheikh</span></a><span class="navlinks"><a href="../../">Home</a><a href="../">All calculators</a></span></nav>
+      <h1>General metal loss, API 579-1 Part 4</h1>
+      <div class="byline">Prepared by: <strong>Baher Elsheikh</strong> and <strong>Mohsin Shaikh</strong>
+        <span class="links"><a href="https://www.linkedin.com/in/baher-elsheikh/" target="_blank" rel="noopener noreferrer">Baher on LinkedIn</a><a href="https://www.linkedin.com/in/mohsin-shaikh-45b437137/" target="_blank" rel="noopener noreferrer">Mohsin on LinkedIn</a><a href="https://www.youtube.com/@baherelsheikh4942" target="_blank" rel="noopener noreferrer">YouTube channel</a></span></div>
+      <div class="basis">API 579-1/ASME FFS-1 (2021) Part 4, Level 1 and Level 2 assessment of general metal loss in a cylindrical shell (inside diameter) or straight B31.3 pipe (outside diameter) under internal pressure: point thickness readings (PTR) or critical thickness profiles (CTP), MAWPr and remaining life. Level 1 applies to Type A components; Level 2 to Type A and Type B Class 1 components. Metric units. Checked against API 579-2 (2023) Part 4 Examples 1, 2 and 5.</div>
+    </div>
+    <div class="actions">
+      <button type="button" id="btnHow">How to use</button>
+      <button type="button" id="btnBg">Background</button>
+      <select id="exsel" aria-label="Example"><option value="1">Example 1: exchanger shell, PTR</option><option value="2">Example 2: vessel shell, CTP</option><option value="5">Example 5: B31.3 pipe, CTP</option></select>
+      <button type="button" id="btnExample">Load example</button>
+      <button type="button" id="btnClear">Clear inputs</button>
+      <button type="button" class="primary" id="btnPrint">Print / save PDF</button>
+    </div>
+  </header>
+
+  <div class="printhead" id="printhead"></div>
+
+  <div class="verdict" aria-live="polite">
+    <div>
+      <div class="state" id="vState">—</div>
+      <div class="sub" id="vSub"></div>
+      <div class="chips" id="vChips"></div>
+    </div>
+    <div class="gauge">
+      <svg id="chart" viewBox="0 0 640 230" role="img" aria-label="MAWPr against time"></svg>
+      <div class="legend"><span style="--c:var(--accent)">MAWPr Level 1</span><span style="--c:var(--ok)">MAWPr Level 2 (÷ RSF<sub>a</sub>)</span><span style="--c:var(--bad)">Design MAWP</span></div>
+      <div class="gcap">MAWP approach (4.5.2): reduced MAWP as the average thickness falls at the future corrosion rate. Remaining life is where each line meets the design MAWP.</div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <aside class="inputs" aria-label="Inputs">
+      <fieldset>
+        <legend>Component</legend>
+        <div class="f wide"><label for="tag">Equipment / location</label><input id="tag" type="text" placeholder="e.g. E-101 shell, CML-03"></div>
+        <div class="f wide"><label for="prep">Prepared by</label><input id="prep" type="text"></div>
+        <div class="f wide"><label for="comp">Component (Type A)</label>
+          <select id="comp"><option value="shell">Cylindrical shell (inside diameter)</option><option value="pipe">Straight pipe, B31.3 (outside diameter)</option></select></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Applicability (4.2.4 to 4.2.6)</legend>
+        <div class="yn"><label for="q1">Designed to a recognised code</label><select id="q1"><option>Yes</option><option>No</option></select></div>
+        <div class="yn"><label for="q2">Smooth contours, no notches</label><select id="q2"><option>Yes</option><option>No</option></select></div>
+        <div class="yn"><label for="q3">Not in cyclic service (under 150 cycles)</label><select id="q3"><option>Yes</option><option>No</option></select></div>
+        <div class="yn"><label for="q4">Away from major structural discontinuities</label><select id="q4"><option>Yes</option><option>No</option></select></div>
+        <div class="yn"><label for="q5">Metal loss confirmed general (needed for PTR)</label><select id="q5"><option>Yes</option><option>No</option></select></div>
+        <div class="f"><label for="T">Design temperature</label><input id="T" type="number" step="any"><span class="u">°C</span></div>
+        <div class="f"><label for="Tc">Creep range limit (Table 4.1)</label><input id="Tc" type="number" step="any"><span class="u">°C</span></div>
+        <p class="hint">Carbon steel: 343 °C for UTS up to 414 MPa, 371 °C above. Other materials from Table 4.1.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Design data</legend>
+        <div class="f wide"><label for="punit">Pressure unit</label>
+          <select id="punit"><option value="MPa">MPa (g)</option><option value="bar">bar (g)</option><option value="kgcm2">kg/cm² (g)</option><option value="psi">psi (g)</option></select></div>
+        <div class="f"><label for="P">Design pressure (MAWP) <i>P</i></label><input id="P" type="number" step="any"><span class="u pu">MPa</span></div>
+        <div class="f"><label for="D" id="Dlab">Inside diameter <i>D</i></label><input id="D" type="number" step="any"><span class="u">mm</span></div>
+        <div class="f"><label for="tn">Nominal thickness <i>t</i><sub>nom</sub></label><input id="tn" type="number" step="any"><span class="u">mm</span></div>
+        <div class="f"><label for="FCA">Future corrosion allowance <i>FCA</i><sub>ml</sub></label><input id="FCA" type="number" step="any"><span class="u">mm</span></div>
+        <div class="f wide"><label for="loc">Metal loss and FCA</label>
+          <select id="loc"><option value="int">Internal</option><option value="ext">External</option></select></div>
+        <div class="f"><label for="S">Allowable stress <i>S</i></label><input id="S" type="number" step="any"><span class="u">MPa</span></div>
+        <div class="f"><label for="E">Weld joint efficiency <i>E</i></label><input id="E" type="number" step="any"><span class="u"></span></div>
+        <div class="f"><label for="Y">B31.3 coefficient <i>Y</i></label><input id="Y" type="number" step="any"><span class="u"></span></div>
+        <div class="f"><label for="MA">Mechanical allowance <i>MA</i></label><input id="MA" type="number" step="any"><span class="u">mm</span></div>
+        <div class="f"><label for="RSFa">Allowable RSF<sub>a</sub></label><input id="RSFa" type="number" step="any"><span class="u"></span></div>
+        <div class="f"><label for="tsl">Supplemental load thickness <i>t</i><sub>sl</sub></label><input id="tsl" type="number" step="any"><span class="u">mm</span></div>
+        <div class="f"><label for="Cr">Future corrosion rate <i>C</i><sub>rate</sub></label><input id="Cr" type="number" step="any"><span class="u">mm/y</span></div>
+        <p class="hint">S and E from the original design code. RSF<sub>a</sub> 0.90 is the usual value. t<sub>sl</sub> is used in Level 2 only (Annex 2C); 0 if none.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Thickness data</legend>
+        <div class="f wide"><label for="dt">Data type</label>
+          <select id="dt"><option value="PTR">Point readings (PTR)</option><option value="CTP">Thickness profiles (CTP grid)</option></select></div>
+        <div id="ptrBox">
+          <div class="f wide2"><label for="ptr">Point thickness readings, mm (at least 15)</label><textarea id="ptr" spellcheck="false"></textarea></div>
+          <p class="hint">Separate by spaces, commas or new lines.</p>
+        </div>
+        <div id="ctpBox">
+          <div class="f wide2"><label for="grid">Thickness grid, mm: one row per longitudinal plane M, one column per circumferential plane C</label><textarea id="grid" spellcheck="false" style="min-height:120px"></textarea></div>
+          <p class="hint">Paste from a spreadsheet; every row needs the same number of readings.</p>
+          <div class="f"><label for="sA">Spacing between columns C (axial)</label><input id="sA" type="number" step="any"><span class="u">mm</span></div>
+          <div class="f"><label for="sC">Spacing between rows M (circumferential)</label><input id="sC" type="number" step="any"><span class="u">mm</span></div>
+        </div>
+      </fieldset>
+    </aside>
+
+    <main class="report" id="report"></main>
+  </div>
+
+  <section class="howto bg" id="background" aria-labelledby="h-bg">
+    <h2 id="h-bg">Background to the assessment</h2>
+    <h3>Assessment levels and component types</h3>
+    <ul>
+      <li><strong>Level 1</strong>: Type A components (for example cylindrical shells, straight pipe, spheres and formed heads) under internal or external pressure.</li>
+      <li><strong>Level 2</strong>: Type A and Type B Class 1 components, with internal or external pressure and supplemental loads (Annex 2C).</li>
+      <li><strong>Level 3</strong>: detailed stress analysis (Annex 2D), for example when Level 1 and Level 2 do not apply or are not satisfied.</li>
+      <li>This calculator covers Type A cylindrical shells and straight B31.3 pipe under internal pressure, Level 1 and Level 2.</li>
+    </ul>
+    <h3>Thickness readings and critical thickness profiles</h3>
+    <p>Readings are taken on a grid over the region of metal loss. For each position along the axis, the minimum reading of all longitudinal planes gives the longitudinal CTP; for each position around the circumference, the minimum of all circumferential planes gives the circumferential CTP. The average thickness of each profile is taken over the length L, placed where the average is lowest.</p>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 412" role="img" aria-label="Thickness grid and critical thickness profiles" class="fig">
+<text x="70" y="22" class="ft">Thickness grid on the shell (unrolled view)</text>
+<text x="70" y="40" class="fs">Readings at the crossings of the inspection planes</text>
+<ellipse cx="242.2" cy="193.60000000000002" rx="130.20000000000002" ry="93.60000000000001" class="patch"/>
+<line x1="70" y1="74" x2="70" y2="306" class="pl"/>
+<text x="70" y="68" class="lab" text-anchor="middle">C1</text>
+<line x1="112" y1="74" x2="112" y2="306" class="pl"/>
+<text x="112" y="68" class="lab" text-anchor="middle">C2</text>
+<line x1="154" y1="74" x2="154" y2="306" class="pl"/>
+<text x="154" y="68" class="lab" text-anchor="middle">C3</text>
+<line x1="196" y1="74" x2="196" y2="306" class="pl"/>
+<text x="196" y="68" class="lab" text-anchor="middle">C4</text>
+<line x1="238" y1="74" x2="238" y2="306" class="pl"/>
+<text x="238" y="68" class="lab" text-anchor="middle">C5</text>
+<line x1="280" y1="74" x2="280" y2="306" class="pl"/>
+<text x="280" y="68" class="lab" text-anchor="middle">C6</text>
+<line x1="322" y1="74" x2="322" y2="306" class="pl"/>
+<text x="322" y="68" class="lab" text-anchor="middle">C7</text>
+<line x1="364" y1="74" x2="364" y2="306" class="pl"/>
+<text x="364" y="68" class="lab" text-anchor="middle">C8</text>
+<line x1="62" y1="82" x2="372" y2="82" class="pl"/>
+<text x="50" y="86" class="lab" text-anchor="end">M1</text>
+<line x1="62" y1="118" x2="372" y2="118" class="pl"/>
+<text x="50" y="122" class="lab" text-anchor="end">M2</text>
+<line x1="62" y1="154" x2="372" y2="154" class="pl"/>
+<text x="50" y="158" class="lab" text-anchor="end">M3</text>
+<line x1="62" y1="190" x2="372" y2="190" class="pl"/>
+<text x="50" y="194" class="lab" text-anchor="end">M4</text>
+<line x1="62" y1="226" x2="372" y2="226" class="pl"/>
+<text x="50" y="230" class="lab" text-anchor="end">M5</text>
+<line x1="62" y1="262" x2="372" y2="262" class="pl"/>
+<text x="50" y="266" class="lab" text-anchor="end">M6</text>
+<line x1="62" y1="298" x2="372" y2="298" class="pl"/>
+<text x="50" y="302" class="lab" text-anchor="end">M7</text>
+<circle cx="70" cy="82" r="13" fill="#E1E5F2"/>
+<text x="70" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="112" cy="82" r="13" fill="#E1E5F2"/>
+<text x="112" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="154" cy="82" r="13" fill="#E1E5F2"/>
+<text x="154" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="196" cy="82" r="13" fill="#E1E5F2"/>
+<text x="196" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="238" cy="82" r="13" fill="#E1E5F2"/>
+<text x="238" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="280" cy="82" r="13" fill="#E1E5F2"/>
+<text x="280" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="322" cy="82" r="13" fill="#E1E5F2"/>
+<text x="322" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="364" cy="82" r="13" fill="#E1E5F2"/>
+<text x="364" y="85.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="70" cy="118" r="13" fill="#E1E5F2"/>
+<text x="70" y="121.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="112" cy="118" r="13" fill="#BE6460"/>
+<text x="112" y="121.5" class="val" text-anchor="middle">0.48</text>
+<circle cx="154" cy="118" r="13" fill="#C37776"/>
+<text x="154" y="121.5" class="val" text-anchor="middle">0.52</text>
+<circle cx="196" cy="118" r="13" fill="#C98F91"/>
+<text x="196" y="121.5" class="val" text-anchor="middle">0.57</text>
+<circle cx="238" cy="118" r="13" fill="#C88A8B"/>
+<text x="238" y="121.5" class="val" text-anchor="middle">0.56</text>
+<circle cx="280" cy="118" r="13" fill="#CB9396"/>
+<text x="280" y="121.5" class="val" text-anchor="middle">0.58</text>
+<circle cx="322" cy="118" r="13" fill="#CD9DA1"/>
+<text x="322" y="121.5" class="val" text-anchor="middle">0.60</text>
+<circle cx="364" cy="118" r="13" fill="#E1E5F2"/>
+<text x="364" y="121.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="70" cy="154" r="13" fill="#E1E5F2"/>
+<text x="70" y="157.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="112" cy="154" r="13" fill="#C98F91"/>
+<text x="112" y="157.5" class="val" text-anchor="middle">0.57</text>
+<circle cx="154" cy="154" r="13" fill="#CC989B"/>
+<text x="154" y="157.5" class="val" text-anchor="middle">0.59</text>
+<circle cx="196" cy="154" r="13" fill="#C78586"/>
+<text x="196" y="157.5" class="val" text-anchor="middle">0.55</text>
+<circle cx="238" cy="154" r="13" fill="#CC989B"/>
+<text x="238" y="157.5" class="val" text-anchor="middle">0.59</text>
+<circle cx="280" cy="154" r="13" fill="#CD9DA1"/>
+<text x="280" y="157.5" class="val" text-anchor="middle">0.60</text>
+<circle cx="322" cy="154" r="13" fill="#D5BAC1"/>
+<text x="322" y="157.5" class="val" text-anchor="middle">0.66</text>
+<circle cx="364" cy="154" r="13" fill="#E1E5F2"/>
+<text x="364" y="157.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="70" cy="190" r="13" fill="#E1E5F2"/>
+<text x="70" y="193.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="112" cy="190" r="13" fill="#CFA2A6"/>
+<text x="112" y="193.5" class="val" text-anchor="middle">0.61</text>
+<circle cx="154" cy="190" r="13" fill="#BC5F5B"/>
+<text x="154" y="193.5" class="val" text-anchor="middle">0.47</text>
+<circle cx="196" cy="190" r="13" fill="#CB9396"/>
+<text x="196" y="193.5" class="val" text-anchor="middle">0.58</text>
+<circle cx="238" cy="190" r="13" fill="#AE2A1F" class="mn"/>
+<text x="238" y="193.5" class="val" text-anchor="middle">0.36</text>
+<circle cx="280" cy="190" r="13" fill="#CB9396"/>
+<text x="280" y="193.5" class="val" text-anchor="middle">0.58</text>
+<circle cx="322" cy="190" r="13" fill="#D3B0B6"/>
+<text x="322" y="193.5" class="val" text-anchor="middle">0.64</text>
+<circle cx="364" cy="190" r="13" fill="#E1E5F2"/>
+<text x="364" y="193.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="70" cy="226" r="13" fill="#E1E5F2"/>
+<text x="70" y="229.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="112" cy="226" r="13" fill="#D0A7AC"/>
+<text x="112" y="229.5" class="val" text-anchor="middle">0.62</text>
+<circle cx="154" cy="226" r="13" fill="#CC989B"/>
+<text x="154" y="229.5" class="val" text-anchor="middle">0.59</text>
+<circle cx="196" cy="226" r="13" fill="#CB9396"/>
+<text x="196" y="229.5" class="val" text-anchor="middle">0.58</text>
+<circle cx="238" cy="226" r="13" fill="#C98F91"/>
+<text x="238" y="229.5" class="val" text-anchor="middle">0.57</text>
+<circle cx="280" cy="226" r="13" fill="#BE6460"/>
+<text x="280" y="229.5" class="val" text-anchor="middle">0.48</text>
+<circle cx="322" cy="226" r="13" fill="#D0A7AC"/>
+<text x="322" y="229.5" class="val" text-anchor="middle">0.62</text>
+<circle cx="364" cy="226" r="13" fill="#E1E5F2"/>
+<text x="364" y="229.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="70" cy="262" r="13" fill="#E1E5F2"/>
+<text x="70" y="265.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="112" cy="262" r="13" fill="#C98F91"/>
+<text x="112" y="265.5" class="val" text-anchor="middle">0.57</text>
+<circle cx="154" cy="262" r="13" fill="#CC989B"/>
+<text x="154" y="265.5" class="val" text-anchor="middle">0.59</text>
+<circle cx="196" cy="262" r="13" fill="#CFA2A6"/>
+<text x="196" y="265.5" class="val" text-anchor="middle">0.61</text>
+<circle cx="238" cy="262" r="13" fill="#C98F91"/>
+<text x="238" y="265.5" class="val" text-anchor="middle">0.57</text>
+<circle cx="280" cy="262" r="13" fill="#C88A8B"/>
+<text x="280" y="265.5" class="val" text-anchor="middle">0.56</text>
+<circle cx="322" cy="262" r="13" fill="#BF6865"/>
+<text x="322" y="265.5" class="val" text-anchor="middle">0.49</text>
+<circle cx="364" cy="262" r="13" fill="#E1E5F2"/>
+<text x="364" y="265.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="70" cy="298" r="13" fill="#E1E5F2"/>
+<text x="70" y="301.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="112" cy="298" r="13" fill="#E1E5F2"/>
+<text x="112" y="301.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="154" cy="298" r="13" fill="#E1E5F2"/>
+<text x="154" y="301.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="196" cy="298" r="13" fill="#E1E5F2"/>
+<text x="196" y="301.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="238" cy="298" r="13" fill="#E1E5F2"/>
+<text x="238" y="301.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="280" cy="298" r="13" fill="#E1E5F2"/>
+<text x="280" y="301.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="322" cy="298" r="13" fill="#E1E5F2"/>
+<text x="322" y="301.5" class="val" text-anchor="middle">0.75</text>
+<circle cx="364" cy="298" r="13" fill="#E1E5F2"/>
+<text x="364" y="301.5" class="val" text-anchor="middle">0.75</text>
+<line x1="70" y1="332" x2="364" y2="332" class="ax" marker-end="url(#ar)"/>
+<text x="217.0" y="348" class="fs" text-anchor="middle">longitudinal (axial) direction</text>
+<line x1="394" y1="82" x2="394" y2="298" class="ax" marker-end="url(#ar)"/>
+<text x="402" y="190.0" class="fs" transform="rotate(90 402 190.0)" text-anchor="middle">circumferential direction</text>
+<text x="70" y="372" class="fs">Columns C: circumferential planes. Rows M: longitudinal planes.</text>
+<text x="70" y="388" class="fs">Inches (API 579-2 Part 4 Example 2). Darker = thinner.</text>
+<text x="470" y="70" class="ft">Longitudinal CTP</text>
+<text x="470" y="86" class="fs">Minimum of each column C, projected onto one plane</text>
+<rect x="470" y="96" width="260" height="92" class="box"/>
+<line x1="470" y1="105.2" x2="730" y2="105.2" class="nom"/><text x="476" y="101.2" class="fs">t nom</text>
+<polygon points="470,188 470.0,105.2 507.1,154.9 544.3,156.7 581.4,142.0 618.6,177.0 655.7,154.9 692.9,153.0 730.0,105.2 730,188" class="area"/>
+<polyline points="470.0,105.2 507.1,154.9 544.3,156.7 581.4,142.0 618.6,177.0 655.7,154.9 692.9,153.0 730.0,105.2" class="prof"/>
+<rect x="587.0" y="96" width="63.1" height="92" class="win"/>
+<text x="618.6" y="202" class="fs" text-anchor="middle">L</text>
+<circle cx="470.0" cy="105.2" r="3.5" class="pt"/>
+<circle cx="507.1" cy="154.9" r="3.5" class="pt"/>
+<circle cx="544.3" cy="156.7" r="3.5" class="pt"/>
+<circle cx="581.4" cy="142.0" r="3.5" class="pt"/>
+<circle cx="618.6" cy="177.0" r="3.5" class="pt"/>
+<circle cx="655.7" cy="154.9" r="3.5" class="pt"/>
+<circle cx="692.9" cy="153.0" r="3.5" class="pt"/>
+<circle cx="730.0" cy="105.2" r="3.5" class="pt"/>
+<text x="624.6" y="191.0" class="fs mnt">t mm = 0.36</text>
+<text x="600.0" y="218" class="fs" text-anchor="middle">position along the axis</text>
+<text x="470" y="250" class="ft">Circumferential CTP</text>
+<text x="470" y="266" class="fs">Minimum of each row M, projected onto one plane</text>
+<rect x="470" y="276" width="260" height="92" class="box"/>
+<line x1="470" y1="285.2" x2="730" y2="285.2" class="nom"/><text x="476" y="281.2" class="fs">t nom</text>
+<polygon points="470,368 470.0,285.2 513.3,334.9 556.7,322.0 600.0,357.0 643.3,334.9 686.7,333.0 730.0,285.2 730,368" class="area"/>
+<polyline points="470.0,285.2 513.3,334.9 556.7,322.0 600.0,357.0 643.3,334.9 686.7,333.0 730.0,285.2" class="prof"/>
+<rect x="563.2" y="276" width="73.7" height="92" class="win"/>
+<text x="600.0" y="382" class="fs" text-anchor="middle">L</text>
+<circle cx="470.0" cy="285.2" r="3.5" class="pt"/>
+<circle cx="513.3" cy="334.9" r="3.5" class="pt"/>
+<circle cx="556.7" cy="322.0" r="3.5" class="pt"/>
+<circle cx="600.0" cy="357.0" r="3.5" class="pt"/>
+<circle cx="643.3" cy="334.9" r="3.5" class="pt"/>
+<circle cx="686.7" cy="333.0" r="3.5" class="pt"/>
+<circle cx="730.0" cy="285.2" r="3.5" class="pt"/>
+<text x="606.0" y="371.0" class="fs mnt">t mm = 0.36</text>
+<text x="600.0" y="398" class="fs" text-anchor="middle">position around the circumference</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+</svg>
+      <figcaption>Illustration of the projection method of API 579-1 Part 4 (paragraph 4.3.3.3, Figure 4.10), redrawn for this calculator; profiles from the API 579-2 Part 4 Example 2 grid. Not to scale.</figcaption>
+    </figure>
+    <h3>Flow chart</h3>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 900" role="img" aria-label="Flow chart of the assessment" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="44" rx="22.0" class="nt"/>
+<text x="205.0" y="28.5" class="fx" text-anchor="middle">Start: component, design data, FCA, corrosion</text>
+<text x="205.0" y="43.5" class="fx" text-anchor="middle">rate, thickness readings</text>
+<polygon points="205.0,80 370,128.0 205.0,176 40,128.0" class="nd"/>
+<text x="205.0" y="124.5" class="fx" text-anchor="middle">Level 1 / Level 2 applicable?</text>
+<text x="205.0" y="139.5" class="fx" text-anchor="middle">4.2.4 to 4.2.6, Table 4.1</text>
+<rect x="450" y="93" width="270" height="70" rx="6" class="nb"/>
+<text x="585.0" y="117.0" class="fx fb" text-anchor="middle">Not covered here</text>
+<text x="585.0" y="132.0" class="fx" text-anchor="middle">Creep (Part 10), cyclic service (Part</text>
+<text x="585.0" y="147.0" class="fx" text-anchor="middle">14), local loss (Part 5) or Level 3</text>
+<rect x="40" y="200" width="330" height="96" rx="6" class="np"/>
+<text x="205.0" y="229.5" class="fx fb" text-anchor="middle">Thickness data (4.3.3)</text>
+<text x="205.0" y="244.5" class="fx" text-anchor="middle">PTR: N ≥ 15 and tmm ≥ 0.9 tam (Eq. 4.1), else CTP</text>
+<text x="205.0" y="259.5" class="fx" text-anchor="middle">CTP: profiles from the grid; Rt, Q, L (Eq. 4.6,</text>
+<text x="205.0" y="274.5" class="fx" text-anchor="middle">4.7, Table 4.8); tam s, tam c over L</text>
+<rect x="40" y="320" width="330" height="56" rx="6" class="np"/>
+<text x="205.0" y="344.5" class="fx fb" text-anchor="middle">Geometry</text>
+<text x="205.0" y="359.5" class="fx" text-anchor="middle">Shell R = D/2 + LOSS + FCA; pipe Do; tml, Dml</text>
+<rect x="40" y="400" width="330" height="56" rx="6" class="np"/>
+<text x="205.0" y="424.5" class="fx fb" text-anchor="middle">Level 1 (Table 4.4), pressure P</text>
+<text x="205.0" y="439.5" class="fx" text-anchor="middle">tmin C, tmin L, tlim, MAWPr</text>
+<polygon points="205.0,480 370,528.0 205.0,576 40,528.0" class="nd"/>
+<text x="205.0" y="517.0" class="fx" text-anchor="middle">Average thickness and</text>
+<text x="205.0" y="532.0" class="fx" text-anchor="middle">tmm − FCA ≥ max(0.5 tmin,</text>
+<text x="205.0" y="547.0" class="fx" text-anchor="middle">tlim)?</text>
+<rect x="450" y="503" width="270" height="50" rx="6" class="ng"/>
+<text x="585.0" y="524.5" class="fx fb" text-anchor="middle">Acceptable at the design MAWP</text>
+<text x="585.0" y="539.5" class="fx" text-anchor="middle">Level 1</text>
+<rect x="40" y="600" width="330" height="56" rx="6" class="np"/>
+<text x="205.0" y="617.0" class="fx fb" text-anchor="middle">Level 2 (Table 4.4), pressure P × RSFa</text>
+<text x="205.0" y="632.0" class="fx" text-anchor="middle">tmin C, tmin L (+ tsl); MAWPr = min(MAWP C, MAWP</text>
+<text x="205.0" y="647.0" class="fx" text-anchor="middle">L) / RSFa</text>
+<polygon points="205.0,680 370,720.0 205.0,760 40,720.0" class="nd"/>
+<text x="205.0" y="724.0" class="fx" text-anchor="middle">Level 2 criteria met?</text>
+<rect x="450" y="695" width="270" height="50" rx="6" class="ng"/>
+<text x="585.0" y="716.5" class="fx fb" text-anchor="middle">Acceptable at the design MAWP</text>
+<text x="585.0" y="731.5" class="fx" text-anchor="middle">Level 2</text>
+<rect x="40" y="790" width="330" height="60" rx="6" class="nb"/>
+<text x="205.0" y="809.0" class="fx fb" text-anchor="middle">Not acceptable</text>
+<text x="205.0" y="824.0" class="fx" text-anchor="middle">Rerate to MAWPr, repair or replace, Part 5 (LTA)</text>
+<text x="205.0" y="839.0" class="fx" text-anchor="middle">or Level 3</text>
+<rect x="450" y="775" width="270" height="76" rx="6" class="np"/>
+<text x="585.0" y="802.0" class="fx fb" text-anchor="middle">Remaining life (4.5)</text>
+<text x="585.0" y="817.0" class="fx" text-anchor="middle">Eq. 4.8 (tam − tmin) / Crate and the tmm</text>
+<text x="585.0" y="832.0" class="fx" text-anchor="middle">limit; MAWP approach (Eq. 4.9, 4.10)</text>
+<polyline points="205.0,54 205.0,80" class="fl" marker-end="url(#fa)"/>
+<polyline points="205.0,296 205.0,320" class="fl" marker-end="url(#fa)"/>
+<polyline points="205.0,376 205.0,400" class="fl" marker-end="url(#fa)"/>
+<polyline points="205.0,456 205.0,480" class="fl" marker-end="url(#fa)"/>
+<polyline points="205.0,656 205.0,680" class="fl" marker-end="url(#fa)"/>
+<polyline points="205.0,176 205.0,200" class="fl" marker-end="url(#fa)"/>
+<text x="211.0" y="192" class="fy">Yes</text>
+<polyline points="370,128.0 450,128.0" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="122.0" class="fy">No</text>
+<polyline points="370,528.0 450,528.0" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="522.0" class="fy">Yes</text>
+<polyline points="205.0,576 205.0,600" class="fl" marker-end="url(#fa)"/>
+<text x="211.0" y="592" class="fy">No</text>
+<polyline points="370,720.0 450,720.0" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="714.0" class="fy">Yes</text>
+<polyline points="205.0,760 205.0,790" class="fl" marker-end="url(#fa)"/>
+<text x="211.0" y="776" class="fy">No</text>
+<polyline points="585.0,745 585.0,775" class="fl" marker-end="url(#fa)"/>
+<polyline points="720,528.0 738,528.0 738,813.0 720,813.0" class="fl" marker-end="url(#fa)"/>
+</svg>
+      <figcaption>Steps of this calculator, with the API 579-1 Part 4 paragraph references.</figcaption>
+    </figure>
+    <h3>Nomenclature</h3>
+    <div class="tbl"><table class="nomtbl"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td class="sy">C<sub>rate</sub></td><td>future corrosion rate</td><td class="un">mm/y</td></tr><tr><td class="sy">CTP</td><td>critical thickness profile: the minimum reading at each position, projected onto one plane (longitudinal or circumferential)</td><td class="un"></td></tr><tr><td class="sy"><i>D</i></td><td>inside diameter of the shell as built</td><td class="un">mm</td></tr><tr><td class="sy"><i>D</i><sub>o</sub></td><td>outside diameter of straight pipe</td><td class="un">mm</td></tr><tr><td class="sy"><i>D</i><sub>ml</sub></td><td>inside diameter including the future corrosion allowance, Eq. (4.4) or (4.5)</td><td class="un">mm</td></tr><tr><td class="sy"><i>E</i></td><td>weld joint efficiency (quality factor for pipe)</td><td class="un"></td></tr><tr><td class="sy">FCA<sub>ml</sub></td><td>future corrosion allowance applied to the region of metal loss</td><td class="un">mm</td></tr><tr><td class="sy"><i>L</i></td><td>length for thickness averaging, Eq. (4.7)</td><td class="un">mm</td></tr><tr><td class="sy">LOSS</td><td>metal loss already present: t<sub>nom</sub> − t<sub>am</sub></td><td class="un">mm</td></tr><tr><td class="sy">MA</td><td>mechanical allowance (thread or groove depth) for pipe</td><td class="un">mm</td></tr><tr><td class="sy">MAWP</td><td>design pressure (maximum allowable working pressure) of the component</td><td class="un">MPa</td></tr><tr><td class="sy">MAWP<sup>C</sup>, MAWP<sup>L</sup></td><td>maximum pressure from circumferential and longitudinal stress with the measured thickness</td><td class="un">MPa</td></tr><tr><td class="sy">MAWP<sub>r</sub></td><td>reduced MAWP of the damaged component</td><td class="un">MPa</td></tr><tr><td class="sy"><i>N</i></td><td>number of point thickness readings</td><td class="un"></td></tr><tr><td class="sy"><i>P</i></td><td>design pressure used in the assessment</td><td class="un">MPa</td></tr><tr><td class="sy">PTR</td><td>point thickness readings</td><td class="un"></td></tr><tr><td class="sy"><i>Q</i></td><td>factor for the averaging length, Table 4.8</td><td class="un"></td></tr><tr><td class="sy"><i>R</i></td><td>inside radius used for a shell: D/2 + LOSS + FCA<sub>ml</sub> for internal loss</td><td class="un">mm</td></tr><tr><td class="sy"><i>R</i><sub>t</sub></td><td>remaining thickness ratio, Eq. (4.6)</td><td class="un"></td></tr><tr><td class="sy">RSF<sub>a</sub></td><td>allowable remaining strength factor (usually 0.90)</td><td class="un"></td></tr><tr><td class="sy"><i>R</i><sub>life</sub></td><td>remaining life, Eq. (4.8)</td><td class="un">years</td></tr><tr><td class="sy"><i>S</i></td><td>allowable stress at the design temperature, from the original design code</td><td class="un">MPa</td></tr><tr><td class="sy"><i>t</i><sub>am</sub></td><td>average measured thickness (PTR)</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>am</sub><sup>s</sup>, <i>t</i><sub>am</sub><sup>c</sup></td><td>average thickness over L on the longitudinal and circumferential CTP</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>lim</sub></td><td>limiting thickness: max(0.2 t<sub>nom</sub>, 2.5 mm vessels or 1.3 mm pipe)</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>min</sub><sup>C</sup>, <i>t</i><sub>min</sub><sup>L</sup></td><td>required thickness for circumferential and longitudinal stress (Annex 2C)</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>min</sub></td><td>required thickness: max(t<sub>min</sub><sup>C</sup>, t<sub>min</sub><sup>L</sup>)</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>ml</sub></td><td>wall thickness for the averaging length: t<sub>nom</sub> − FCA<sub>ml</sub>, Eq. (4.3)</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>mm</sub></td><td>minimum measured thickness</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>nom</sub></td><td>nominal (furnished) thickness</td><td class="un">mm</td></tr><tr><td class="sy"><i>t</i><sub>sl</sub></td><td>thickness for supplemental loads (Level 2, Annex 2C)</td><td class="un">mm</td></tr><tr><td class="sy"><i>Y</i></td><td>B31.3 coefficient (Table 304.1.1)</td><td class="un"></td></tr></table></div>
+  </section>
+
+  <section class="howto noprint" id="howto" aria-labelledby="h-how">
+    <h2 id="h-how">How to use this calculator</h2>
+    <p>The calculator follows the Level 1 and Level 2 procedures of API 579-1/ASME FFS-1 Part 4 for general metal loss in a Type A cylindrical shell or straight pipe under internal pressure. It finds the thickness to use from point readings or thickness profiles, checks the average and minimum thickness criteria, gives the reduced MAWP (MAWPr) and the remaining life.</p>
+    <div class="grid">
+      <div>
+        <h3>Steps</h3>
+        <ol>
+          <li><strong>Confirm the applicability questions.</strong> Level 1 covers Type A components and Level 2 covers Type A and Type B Class 1 components; this calculator handles Type A cylinders and pipe. Level 1 and Level 2 need a component below the creep range, designed to a recognised code, with smooth contours, not in cyclic service and away from major structural discontinuities.</li>
+          <li><strong>Enter the design data</strong>: pressure, diameter (inside for a shell, outside for pipe), nominal thickness, future corrosion allowance, allowable stress and joint efficiency at the design temperature.</li>
+          <li><strong>Enter the thickness data.</strong> Point readings need general (uniform) loss, at least 15 readings and t<sub>mm</sub> ≥ 0.9 t<sub>am</sub>. Otherwise paste the thickness grid: the calculator builds the longitudinal and circumferential critical thickness profiles and averages each over the length L, placed where the average is lowest.</li>
+          <li><strong>Read Level 1.</strong> If it fails, Level 2 uses the allowable remaining strength factor RSF<sub>a</sub>.</li>
+          <li><strong>Read the MAWPr and the remaining life.</strong> If Level 2 also fails, rerate to the MAWPr, repair, assess as a local thin area (Part 5) or go to Level 3.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Good practice</h3>
+        <ul>
+          <li>Use point readings only when visual examination or other NDE confirms the loss is general; pitting and local thinning need profiles (or Part 5 and Part 6).</li>
+          <li>Record the grid with the same spacing in each direction where possible, and extend it until the readings reach the nominal thickness.</li>
+          <li>The future corrosion rate drives the remaining life: base it on inspection history and the process, not on one pair of readings.</li>
+          <li>The FFS engineer and the inspector confirm the damage mechanism and that no other flaw types (cracks, dents) are present.</li>
+        </ul>
+        <h3>Not covered</h3>
+        <ul>
+          <li>Spheres, formed heads, cones, elbows and tanks; nozzles and other Type B components; external pressure and buckling; Level 3. Remaining life uses Eq. (4.8) without subtracting FCA, as in API 579-2 Example 1.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Prepared by: Baher Elsheikh (<a href="https://www.linkedin.com/in/baher-elsheikh/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a href="https://www.youtube.com/@baherelsheikh4942" target="_blank" rel="noopener noreferrer">YouTube</a>) and Mohsin Shaikh (<a href="https://www.linkedin.com/in/mohsin-shaikh-45b437137/" target="_blank" rel="noopener noreferrer">LinkedIn</a>). Version 1.0, December 2026 (from the spreadsheet API 579-1 Part 4 General Metal Loss Calculator by Baher Elsheikh, revision 2).</div>
+    <div>© 2026 Baher Elsheikh and Mohsin Shaikh. Free to use; not to be copied, modified or redistributed without permission.</div>
+    <div>This tool is an aid for fitness-for-service screening. Results must be confirmed by a qualified FFS engineer against the current edition of API 579-1/ASME FFS-1, the original design code and the owner's requirements. Equations are written in the calculator's own notation with paragraph references; the standard is not reproduced. No warranty is given.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const PCONV = {MPa:1, bar:0.1, kgcm2:0.0980665, psi:0.00689475729};
+  const PLAB = {MPa:'MPa', bar:'bar', kgcm2:'kg/cm²', psi:'psi'};
+  const g2 = [[.75,.75,.75,.75,.75,.75,.75,.75],[.75,.48,.52,.57,.56,.58,.60,.75],[.75,.57,.59,.55,.59,.60,.66,.75],[.75,.61,.47,.58,.36,.58,.64,.75],[.75,.62,.59,.58,.57,.48,.62,.75],[.75,.57,.59,.61,.57,.56,.49,.75],[.75,.75,.75,.75,.75,.75,.75,.75]];
+  const g5 = [[.375,.375,.375,.375,.375,.375,.375,.375,.375,.375],[.375,.34,.34,.35,.28,.31,.28,.35,.33,.375],[.375,.3,.28,.29,.28,.31,.32,.29,.29,.375],[.375,.34,.35,.32,.32,.28,.28,.33,.35,.375],[.375,.34,.34,.33,.33,.28,.31,.33,.33,.375],[.375,.375,.375,.375,.375,.375,.375,.375,.375,.375]];
+  const mmGrid = g => g.map(r=>r.map(x=>+(x*25.4).toFixed(3)).join('  ')).join('\n');
+  const BASE = {tag:'', prep:'', comp:'shell', q1:'Yes', q2:'Yes', q3:'Yes', q4:'Yes', q5:'Yes', T:'', Tc:343, punit:'MPa', P:'', D:'', tn:'', FCA:'', loc:'int', S:'', E:1, Y:0.4, MA:0, RSFa:0.9, tsl:0, Cr:'', dt:'PTR', ptr:'', grid:'', sA:'', sC:''};
+  const EXAMPLES = {
+    1: Object.assign({}, BASE, {tag:'API 579-2 Part 4 Example 1 data: exchanger shell', T:200, Tc:343, P:4.5, D:484, tn:16, FCA:2.5, S:117.9, E:1, Cr:0.1, dt:'PTR', ptr:'13 12 11 12 11 12 11 12 13 13 11 12 12 13 13'}),
+    2: Object.assign({}, BASE, {tag:'API 579-2 Part 4 Example 2 data (converted to mm): vessel shell at a weld seam', T:177, Tc:371, punit:'psi', P:300, D:1219.2, tn:19.05, FCA:2.54, S:137.895, E:0.85, Cr:0.508, dt:'CTP', grid:mmGrid(g2), sA:38.1, sC:38.1}),
+    5: Object.assign({}, BASE, {tag:'API 579-2 Part 4 Example 5 data (converted to mm): 12 in B31.3 pipe', comp:'pipe', T:79, Tc:343, punit:'psi', P:950, D:323.85, tn:9.525, FCA:0.254, S:137.895, E:1, Y:0.4, MA:0, Cr:0.0508, dt:'CTP', grid:mmGrid(g5), sA:12.7, sC:12.7})
+  };
+  const IDS = Object.keys(BASE);
+  const STORE = 'api579-part4-inputs-v1';
+  const $ = id => document.getElementById(id);
+  function setInputs(d){ IDS.forEach(k=>{const el=$(k); if(!el) return; el.value=(d[k]===undefined||d[k]===null)?'':d[k];}); }
+  function getInputs(){ const d={}; IDS.forEach(k=>{d[k]=$(k).value;}); return d; }
+  function num(k){ const v=parseFloat($(k).value); return isFinite(v)?v:NaN; }
+  function f(x,d){ if(typeof x==='string') return x; if(!isFinite(x)) return '—'; return x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  const v = s => `<i>${s}</i>`;
+  const yes = b => b ? 'Yes' : 'No';
+  function row(label, eq, sub, val, unit, d, small){
+    return `<tr><td class="lb">${label}</td><td class="eq">${eq||''}</td><td class="sb">${sub||''}</td>`+
+      `<td class="v">${typeof val==='string'?val:f(val,d)}${small?`<small>${small}</small>`:''}</td><td class="un">${unit||''}</td></tr>`;
+  }
+  function step(n,title,ref,rows,results,notes,extra){
+    return `<section class="step"><h2><span class="n">${n}</span>${title}</h2><div class="ref">${ref}</div>`+
+      (rows.length?`<div class="tbl"><table>${rows.filter(Boolean).join('')}</table></div>`:'')+(extra||'')+
+      (results||[]).map(r=>`<div class="result ${r[0]}">${r[1]}</div>`).join('')+
+      (notes||[]).map(t=>`<p class="note">${t}</p>`).join('')+`</section>`;
+  }
+  const nums = s => (s||'').split(/[\s,;]+/).map(parseFloat).filter(isFinite);
+  function parseGrid(s){ return (s||'').split(/\r?\n/).map(l=>l.trim()).filter(l=>l).map(l=>nums(l)).filter(r=>r.length); }
+  // minimum average of a piecewise-linear profile over a window of length L (4.4.2.2 STEP 5)
+  function avgMin(t, s, L){
+    const n=t.length; if(n<2||!(s>0)||!(L>0)) return {avg:NaN};
+    const Lp=(n-1)*s, Lw=Math.min(L,Lp);
+    const cum=[0]; for(let i=1;i<n;i++) cum[i]=cum[i-1]+(t[i-1]+t[i])/2*s;
+    const F=x=>{ let i=Math.min(Math.floor(x/s+1e-9), n-2); i=Math.max(i,0); const dx=x-i*s, tx=t[i]+dx/s*(t[i+1]-t[i]); return cum[i]+dx*(t[i]+tx)/2; };
+    let best={avg:Infinity, a:0}; const N=2000;
+    for(let j=0;j<=N;j++){ const a=(Lp-Lw)*j/N, av=(F(a+Lw)-F(a))/Lw; if(av<best.avg-1e-12) best={avg:av,a}; }
+    best.Lw=Lw; best.Lp=Lp; return best;
+  }
+
+  function compute(){
+    const pu=$('punit').value, pc=PCONV[pu], pl=PLAB[pu];
+    document.querySelectorAll('.pu').forEach(e=>e.textContent=pl);
+    const pipe=$('comp').value==='pipe', ptr=$('dt').value==='PTR', internal=$('loc').value==='int';
+    $('Dlab').innerHTML = pipe ? 'Outside diameter <i>D</i><sub>o</sub>' : 'Inside diameter <i>D</i>';
+    $('Y').disabled=!pipe; $('MA').disabled=!pipe;
+    $('ptrBox').style.display = ptr?'':'none'; $('ctpBox').style.display = ptr?'none':'';
+    const P=num('P')*pc, D=num('D'), tn=num('tn'), FCA=num('FCA'), S=num('S'), E=num('E'), Y=pipe?num('Y'):0, MA=pipe?(num('MA')||0):0;
+    const RSFa=num('RSFa'), tsl=num('tsl')||0, Cr=num('Cr'), T=num('T'), Tc=num('Tc');
+    const need=['P','D','tn','FCA','S','E','RSFa','Cr','T','Tc'].concat(pipe?['Y']:[]).concat(ptr?[]:['sA','sC']);
+    ['P','D','tn','FCA','S','E','RSFa','Cr','T','Tc','Y','sA','sC'].forEach(k=>$(k).classList.remove('need'));
+    need.forEach(k=>$(k).classList.toggle('need', !isFinite(num(k))));
+
+    // thickness data
+    let tmm, tam=NaN, tC, tL, N=0, ctp=null;
+    const readings = nums($('ptr').value), grid = parseGrid($('grid').value);
+    if(ptr){ N=readings.length; tmm=N?Math.min(...readings):NaN; tam=N?readings.reduce((a,b)=>a+b,0)/N:NaN; tC=tL=tam; }
+    else {
+      const nc=grid.length?Math.max(...grid.map(r=>r.length)):0;
+      const ctpL=[]; for(let j=0;j<nc;j++){ const col=grid.map(r=>r[j]).filter(isFinite); if(col.length) ctpL.push(Math.min(...col)); }
+      const ctpC=grid.map(r=>Math.min(...r));
+      tmm = grid.length?Math.min(...ctpC):NaN; ctp={ctpL, ctpC, nc, nr:grid.length};
+    }
+    $('ptr').classList.toggle('need', ptr && N<2); $('grid').classList.toggle('need', !ptr && !(grid.length>=2));
+    const tml=tn-FCA, Di=pipe?D-2*tn:D, Dml=internal?Di+2*FCA:Di;
+    const Rt=(tmm-FCA)/tml, Q=Rt<RSFa?1.123*Math.sqrt(Math.pow((1-Rt)/(1-Rt/RSFa),2)-1):50, L=Q*Math.sqrt(Dml*tml);
+    if(!ptr){ ctp.s=avgMin(ctp.ctpL, num('sA'), L); ctp.c=avgMin(ctp.ctpC, num('sC'), L); tC=ctp.s.avg; tL=ctp.c.avg; }
+    const ready = need.every(k=>isFinite(num(k))) && isFinite(tmm) && isFinite(tC) && isFinite(tL);
+    const LOSS=tn-Math.min(tC,tL);
+    const R=internal?Di/2+LOSS+FCA:Di/2, Do=pipe?(internal?D:D-2*(LOSS+FCA)):NaN;
+    const c41=tmm>=0.9*tam, n15=N>=15, cT=T<=Tc;
+    const qs=['q1','q2','q3','q4'].every(k=>$(k).value==='Yes'), q5=$('q5').value==='Yes';
+    const app = cT && qs && (!ptr || (q5 && c41));
+
+    const SE=S*E;
+    function level(n){
+      const p = n===1 ? P : P*RSFa;
+      const tc = pipe ? p*Do/(2*(SE+p*Y))+MA : p*R/(SE-0.6*p);
+      const tl = (pipe ? p*Do/(4*(SE+p*Y))+MA : p*R/(2*SE+0.4*p)) + (n===2?tsl:0);
+      const tm = Math.max(tc,tl), tlim = Math.max(0.2*tn, pipe?1.3:2.5);
+      const avg = ptr ? (tC-FCA >= (n===1?tc:tm)) : (tC-FCA>=tc && tL-FCA>=tl);
+      const minLim = Math.max(0.5*tm, tlim), minOk = tmm-FCA >= minLim;
+      const t1 = tC-FCA-MA, t2 = tL-FCA-MA-(n===2?tsl:0);
+      const mc = pipe ? 2*SE*t1/(Do-2*Y*t1) : SE*t1/(R+0.6*t1);
+      const ml = pipe ? 4*SE*t2/(Do-4*Y*t2) : 2*SE*t2/(R-0.4*t2);
+      const mw = Math.min(mc,ml)/(n===1?1:RSFa);
+      const ok = app && avg && minOk;
+      const RLa = ptr ? (tC-(n===1?tc:tm))/Cr : Math.min((tC-tc)/Cr, (tL-tl)/Cr);
+      const RLm = (tmm-minLim)/Cr, RL = Math.min(RLa, RLm);
+      return {p,tc,tl,tm,tlim,avg,minLim,minOk,t1,t2,mc,ml,mw,ok,RLa,RLm,RL};
+    }
+    const L1=level(1), L2=level(2);
+    const mp = x => pu!=='MPa' ? f(x/pc, pu==='psi'?0:3)+' '+pl : '';
+
+    let out='';
+    // Step 1: applicability
+    out += step(1,'Applicability','4.2.4 creep range (Table 4.1); 4.2.6 Level 1 and Level 2 conditions; Type A component (Table 4.2)',[
+      row('Below the creep range', `${v('T')} ≤ ${v('T')}<sub>creep</sub>`, `${f(T,0)} ≤ ${f(Tc,0)} °C`, yes(cT),'',0),
+      row('Code, contours, cycles, discontinuities', '4.2.6 (a) to (e)', '', yes(qs),'',0),
+      row('Component type', 'Table 4.2', '4.2.5', 'Type A','',0),
+      ptr ? row('Metal loss confirmed general', '4.3.3.2(a)', '', $('q5').value,'',0) : ''
+    ], ready ? [ app ? ['ok','Level 1 and Level 2 procedures apply.'] : ['bad','A condition is not met: use thickness profiles, Part 5, Part 10, Part 14 or Level 3 as applicable.'] ] : [],
+      ['4.2.6(d): Level 1 applies to Type A components; Level 2 applies to Type A and Type B Class 1 components. This calculator covers Type A cylindrical shells and straight pipe.']);
+
+    // Step 2: thickness data
+    if(ptr){
+      out += step(2,'Thickness data: point readings (PTR)','4.3.3.2: general metal loss, at least 15 readings, Eq. (4.1)',[
+        row('Number of readings', `${v('N')}`, 'minimum 15', N,'',0),
+        row('Minimum measured thickness', `${v('t')}<sub>mm</sub> = min(readings)`, '', tmm,'mm',3),
+        row('Average measured thickness', `${v('t')}<sub>am</sub> = Σ${v('t')}<sub>i</sub> / ${v('N')}`, '', tam,'mm',4),
+        row('Point readings allowed', `${v('t')}<sub>mm</sub> ≥ 0.9 ${v('t')}<sub>am</sub>  (4.1)`, `${f(tmm,3)} ≥ ${f(0.9*tam,3)}`, yes(c41),'',0)
+      ], ready ? [ !c41 ? ['bad','t<sub>mm</sub> < 0.9 t<sub>am</sub>: the readings vary too much for point readings; use thickness profiles (CTP).'] : (!n15 ? ['warn','Fewer than 15 readings: confirm by NDE that the metal loss is general.'] : ['ok','Point readings may be used.']) ] : []);
+    } else {
+      const sA=num('sA'), sC=num('sC');
+      let tbl='';
+      if(ctp.nr){
+        tbl = `<div class="tbl"><table class="ctptbl"><tr><th></th>${Array.from({length:ctp.nc},(_,j)=>`<th>C${j+1}</th>`).join('')}<th>Circ. CTP</th></tr>`+
+          grid.map((r,i)=>`<tr><th>M${i+1}</th>${Array.from({length:ctp.nc},(_,j)=>`<td${r[j]===tmm?' class="mn"':''}>${isFinite(r[j])?f(r[j],2):''}</td>`).join('')}<td>${f(ctp.ctpC[i],2)}</td></tr>`).join('')+
+          `<tr><th>Long. CTP</th>${ctp.ctpL.map(x=>`<td>${f(x,2)}</td>`).join('')}<td></td></tr></table></div>`;
+      }
+      out += step(2,'Thickness data: critical thickness profiles (CTP)','4.3.3.3: CTP by projecting the minimum reading at each position; 4.4.2.2 STEP 1 to STEP 5',[
+        row('Minimum measured thickness', `${v('t')}<sub>mm</sub>`, 'minimum of the grid', tmm,'mm',3),
+        row('Wall thickness for the assessment', `${v('t')}<sub>ml</sub> = ${v('t')}<sub>nom</sub> − ${v('FCA')}<sub>ml</sub>  (4.3)`, `${f(tn,3)} − ${f(FCA,3)}`, tml,'mm',3),
+        row('Diameter for the assessment', internal?`${v('D')}<sub>ml</sub> = ${v('D')} + 2${v('FCA')}<sub>ml</sub>  (4.4)`:`${v('D')}<sub>ml</sub> = ${v('D')}  (4.5)`, pipe?`inside D = ${f(Di,2)}`:'', Dml,'mm',2),
+        row('Remaining thickness ratio', `${v('R')}<sub>t</sub> = (${v('t')}<sub>mm</sub> − ${v('FCA')}<sub>ml</sub>) / ${v('t')}<sub>ml</sub>  (4.6)`, `(${f(tmm,3)} − ${f(FCA,3)}) / ${f(tml,3)}`, Rt,'',4),
+        row('Length factor', Rt<RSFa?`${v('Q')} = 1.123 [((1 − ${v('R')}<sub>t</sub>)/(1 − ${v('R')}<sub>t</sub>/RSF<sub>a</sub>))² − 1]<sup>0.5</sup>`:`${v('Q')} = 50 (${v('R')}<sub>t</sub> ≥ RSF<sub>a</sub>)`, 'Table 4.8', Q,'',4),
+        row('Averaging length', `${v('L')} = ${v('Q')}(${v('D')}<sub>ml</sub>${v('t')}<sub>ml</sub>)<sup>0.5</sup>  (4.7)`, `${f(Q,4)} × (${f(Dml,2)} × ${f(tml,3)})<sup>0.5</sup>`, L,'mm',1),
+        row('Average, longitudinal CTP', `${v('t')}<sub>am</sub><sup>s</sup> = min over position of (area / ${v('L')})`, isFinite(ctp.s.avg)?`window ${f(ctp.s.a,1)} to ${f(ctp.s.a+ctp.s.Lw,1)} mm`:'', tC,'mm',4),
+        row('Average, circumferential CTP', `${v('t')}<sub>am</sub><sup>c</sup> = min over position of (area / ${v('L')})`, isFinite(ctp.c.avg)?`window ${f(ctp.c.a,1)} to ${f(ctp.c.a+ctp.c.Lw,1)} mm`:'', tL,'mm',4)
+      ], [], ['L is placed on each profile where the average thickness is a minimum (4.4.2.2 STEP 5), using the area under the profile with linear interpolation between readings. If L is longer than a profile, the whole profile is averaged.'], tbl);
+    }
+
+    // Step 3: geometry
+    out += step(3,'Geometry for the assessment', pipe?'Annex 2C: straight pipe uses the outside diameter':'Annex 2C: corroded inside radius, as in API 579-2 Part 4 Example 1',[
+      row('Metal loss', `${v('LOSS')} = ${v('t')}<sub>nom</sub> − ${v('t')}<sub>am</sub>`, `${f(tn,3)} − ${f(Math.min(tC,tL),4)}`, LOSS,'mm',4),
+      pipe ? row('Outside diameter used', internal?`${v('D')}<sub>o</sub>`:`${v('D')}<sub>o</sub> − 2(${v('LOSS')} + ${v('FCA')}<sub>ml</sub>)`, internal?'internal loss: unchanged':'external loss', Do,'mm',2)
+           : row('Inside radius used', internal?`${v('R')} = ${v('D')}/2 + ${v('LOSS')} + ${v('FCA')}<sub>ml</sub>`:`${v('R')} = ${v('D')}/2`, internal?`${f(D/2,2)} + ${f(LOSS,4)} + ${f(FCA,3)}`:'external loss: unchanged', R,'mm',4)
+    ], [], pipe && !internal ? ['External loss on pipe: the outside diameter is reduced by the loss and FCA (to be confirmed with Annex 2C).'] : []);
+
+    // Steps 4 and 5: levels
+    function levelStep(n, Lv){
+      const pp = n===1 ? `${v('P')}` : `${v('P')}·RSF<sub>a</sub>`, pv = f(Lv.p,4);
+      const tcEq = pipe ? `${pp}${v('D')}<sub>o</sub> / 2(${v('S')}${v('E')} + ${pp}${v('Y')}) + ${v('MA')}` : `${pp}${v('R')} / (${v('S')}${v('E')} − 0.6${pp})`;
+      const tlEq = (pipe ? `${pp}${v('D')}<sub>o</sub> / 4(${v('S')}${v('E')} + ${pp}${v('Y')}) + ${v('MA')}` : `${pp}${v('R')} / (2${v('S')}${v('E')} + 0.4${pp})`) + (n===2?` + ${v('t')}<sub>sl</sub>`:'');
+      const geo = pipe ? f(Do,2) : f(R,4);
+      const mcEq = pipe ? `2${v('S')}${v('E')}${v('t')} / (${v('D')}<sub>o</sub> − 2${v('Y')}${v('t')})` : `${v('S')}${v('E')}${v('t')} / (${v('R')} + 0.6${v('t')})`;
+      const mlEq = pipe ? `4${v('S')}${v('E')}${v('t')} / (${v('D')}<sub>o</sub> − 4${v('Y')}${v('t')})` : `2${v('S')}${v('E')}${v('t')} / (${v('R')} − 0.4${v('t')})`;
+      const avgEq = ptr ? `${v('t')}<sub>am</sub> − ${v('FCA')}<sub>ml</sub> ≥ ${n===1?`${v('t')}<sub>min</sub><sup>C</sup>`:`${v('t')}<sub>min</sub>`}` : `${v('t')}<sub>am</sub><sup>s</sup> − ${v('FCA')}<sub>ml</sub> ≥ ${v('t')}<sub>min</sub><sup>C</sup>; ${v('t')}<sub>am</sub><sup>c</sup> − ${v('FCA')}<sub>ml</sub> ≥ ${v('t')}<sub>min</sub><sup>L</sup>`;
+      const avgSub = ptr ? `${f(tC-FCA,4)} ≥ ${f(n===1?Lv.tc:Lv.tm,4)}` : `${f(tC-FCA,4)} ≥ ${f(Lv.tc,4)}; ${f(tL-FCA,4)} ≥ ${f(Lv.tl,4)}`;
+      const rows=[
+        row('Pressure used', n===1?`${v('P')}`:`${v('P')} × RSF<sub>a</sub>`, n===1?'':`${f(P,4)} × ${f(RSFa,2)}`, Lv.p,'MPa',4),
+        row('Required thickness, circumferential stress', `${v('t')}<sub>min</sub><sup>C</sup> = ${tcEq}`, pipe?`D<sub>o</sub> = ${geo}`:`R = ${geo}`, Lv.tc,'mm',4),
+        row('Required thickness, longitudinal stress', `${v('t')}<sub>min</sub><sup>L</sup> = ${tlEq}`, '', Lv.tl,'mm',4),
+        row('Required thickness', `${v('t')}<sub>min</sub> = max(${v('t')}<sub>min</sub><sup>C</sup>, ${v('t')}<sub>min</sub><sup>L</sup>)`, '', Lv.tm,'mm',4),
+        row('Average thickness criterion', avgEq, avgSub, yes(Lv.avg),'',0),
+        row('Limiting thickness', `${v('t')}<sub>lim</sub> = max(0.2${v('t')}<sub>nom</sub>, ${pipe?'1.3':'2.5'} mm)`, `max(${f(0.2*tn,3)}, ${pipe?'1.3':'2.5'})`, Lv.tlim,'mm',3),
+        row('Minimum thickness criterion', `${v('t')}<sub>mm</sub> − ${v('FCA')}<sub>ml</sub> ≥ max(0.5${v('t')}<sub>min</sub>, ${v('t')}<sub>lim</sub>)`, `${f(tmm-FCA,3)} ≥ ${f(Lv.minLim,3)}`, yes(Lv.minOk),'',0),
+        row('MAWPr, circumferential stress', `MAWP<sup>C</sup> = ${mcEq}`, `${v('t')} = ${f(Lv.t1,4)}`, Lv.mc,'MPa',3, mp(Lv.mc)),
+        row('MAWPr, longitudinal stress', `MAWP<sup>L</sup> = ${mlEq}`, `${v('t')} = ${f(Lv.t2,4)}`, Lv.ml,'MPa',3, mp(Lv.ml)),
+        row('Reduced MAWP', n===1?'MAWP<sub>r</sub> = min(MAWP<sup>C</sup>, MAWP<sup>L</sup>)':'MAWP<sub>r</sub> = min(MAWP<sup>C</sup>, MAWP<sup>L</sup>) / RSF<sub>a</sub>', '', Lv.mw,'MPa',3, mp(Lv.mw))
+      ];
+      const res = !ready ? [] : (Lv.ok ? [['ok',`Level ${n} criteria satisfied: acceptable for operation at the design MAWP ${f(P,3)} MPa.`]]
+        : [['bad', !app ? `Level ${n} does not apply (see step 1).` : `Level ${n} criteria not satisfied${Lv.minOk?'':' (minimum thickness)'}. ${n===1?'Go to Level 2.':`MAWP<sub>r</sub> = ${f(Lv.mw,3)} MPa: rerate, repair or replace, assess by Part 5 or Level 3.`}`]]);
+      return step(n+3, `Level ${n} assessment`, `Table 4.4 (Type A cylinders); ${pipe?'t, D<sub>o</sub> as in Annex 2C for B31.3 pipe; t = t<sub>am</sub> − FCA<sub>ml</sub> − MA':'t = t<sub>am</sub> − FCA<sub>ml</sub>'}${n===2?'; t<sub>sl</sub> taken in full (conservative)':''}`, rows, res,
+        n===1 ? ['Table 4.4 uses MAWP<sup>C</sup> for Level 1; the lower of the two is shown and normally equals MAWP<sup>C</sup>.'] : []);
+    }
+    out += levelStep(1, L1);
+    out += levelStep(2, L2);
+
+    // Step 6: remaining life
+    const lifeTxt = x => !(Cr>0) ? 'no corrosion' : (x<=0 ? f(x,2) : f(x,2));
+    out += step(6,'Remaining life','4.5.1 thickness approach, Eq. (4.8); 4.5.2 MAWP approach (chart above). FCA is not subtracted: the corrosion rate takes its place',[
+      row('Level 1, average thickness', `(${v('t')}<sub>am</sub> − ${v('t')}<sub>min</sub>) / ${v('C')}<sub>rate</sub>  (4.8)`, ptr?`(${f(tC,4)} − ${f(L1.tc,4)}) / ${f(Cr,4)}`:'lower of both profiles', lifeTxt(L1.RLa),'years',2),
+      row('Level 1, minimum thickness', `(${v('t')}<sub>mm</sub> − max(0.5${v('t')}<sub>min</sub>, ${v('t')}<sub>lim</sub>)) / ${v('C')}<sub>rate</sub>`, `(${f(tmm,3)} − ${f(L1.minLim,3)}) / ${f(Cr,4)}`, lifeTxt(L1.RLm),'years',2),
+      row('Level 2, average thickness', `(${v('t')}<sub>am</sub> − ${v('t')}<sub>min</sub>) / ${v('C')}<sub>rate</sub>  (4.8)`, ptr?`(${f(tC,4)} − ${f(L2.tm,4)}) / ${f(Cr,4)}`:'lower of both profiles', lifeTxt(L2.RLa),'years',2),
+      row('Level 2, minimum thickness', `(${v('t')}<sub>mm</sub> − max(0.5${v('t')}<sub>min</sub>, ${v('t')}<sub>lim</sub>)) / ${v('C')}<sub>rate</sub>`, `(${f(tmm,3)} − ${f(L2.minLim,3)}) / ${f(Cr,4)}`, lifeTxt(L2.RLm),'years',2),
+      row('Remaining life, Level 1 / Level 2', 'lower of the two lives', '', `${lifeTxt(L1.RL)} / ${lifeTxt(L2.RL)}`,'years',2)
+    ], ready && Cr>0 ? [ L2.RL>0 ? ['info', `Remaining life at the design MAWP: ${f(L1.ok?L1.RL:L2.RL,1)} years (Level ${L1.ok?1:2}). Set the next inspection within this period.`] : ['bad','No remaining life at the design MAWP.'] ] : [],
+      ['A negative life means the criterion is already not met at the design MAWP.']);
+
+    $('report').innerHTML = out;
+    const st=$('vState');
+    if(!ready){ st.textContent='Enter the highlighted inputs'; st.className='state'; }
+    else if(!app){ st.textContent='Level 1 and Level 2 do not apply'; st.className='state bad'; }
+    else if(L1.ok){ st.textContent=`Acceptable at Level 1, remaining life ${Cr>0?f(L1.RL,1)+' years':'not limited'}`; st.className='state ok'; }
+    else if(L2.ok){ st.textContent=`Acceptable at Level 2, remaining life ${Cr>0?f(L2.RL,1)+' years':'not limited'}`; st.className='state ok'; }
+    else { st.textContent=`Not acceptable at the design MAWP: MAWPr ${f(L2.mw,3)} MPa`; st.className='state bad'; }
+    $('vSub').innerHTML = ready ? `${$('tag').value||'Component'}: ${ptr?'PTR':'CTP'}, t<sub>mm</sub> ${f(tmm,2)} mm, t<sub>am</sub> ${f(Math.min(tC,tL),2)} mm, design MAWP ${f(P,3)} MPa.` : '';
+    const chip=(ok,lab)=>`<span class="chip ${ok?'ok':'bad'}">${lab}</span>`;
+    $('vChips').innerHTML = ready ? chip(app,'Applicability')+chip(L1.ok,'Level 1')+chip(L2.ok,'Level 2')+`<span class="chip info">MAWPr L1 ${f(L1.mw,3)} / L2 ${f(L2.mw,3)} MPa</span>` : '';
+    if(ready) drawChart({pipe,SE,R,Do,Y,MA,tC,Cr,P,RSFa,RL1:L1.RLa,RL2:L2.RLa}); else $('chart').innerHTML='';
+    $('printhead').textContent = `${$('tag').value||''}  ${$('prep').value?'Prepared by: '+$('prep').value:''}`;
+    try{ localStorage.setItem(STORE, JSON.stringify(getInputs())); }catch(e){}
+  }
+
+  function drawChart(d){
+    const g=$('chart'), cs=getComputedStyle(document.documentElement), c=n=>cs.getPropertyValue(n).trim();
+    const mawp = t => { const te=t-(d.pipe?d.MA:0); if(te<=0) return 0; return d.pipe ? 2*d.SE*te/(d.Do-2*d.Y*te) : d.SE*te/(d.R+0.6*te); };
+    const lives=[d.RL1,d.RL2].filter(x=>isFinite(x)&&x>0);
+    let xmax = d.Cr>0 ? Math.min(100, Math.max(5, 1.3*(lives.length?Math.max(...lives):5))) : 20;
+    const nice=[5,10,20,25,40,50,60,80,100]; xmax=nice.find(x=>x>=xmax)||100;
+    const pts=[]; for(let i=0;i<=60;i++){ const tt=xmax*i/60, th=d.tC-(d.Cr>0?d.Cr:0)*tt, m=mawp(th); pts.push([tt,m,m/d.RSFa]); }
+    const ymax=Math.max(d.P, pts[0][2])*1.12, ymin=0;
+    const x0=60, x1=610, y0=16, y1=190;
+    const sx=t=>x0+(x1-x0)*t/xmax, sy=m=>y1-(y1-y0)*(m-ymin)/(ymax-ymin);
+    let s=`<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="${c('--rule')}"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="${c('--rule')}"/>`;
+    for(let i=0;i<=5;i++){ const tt=xmax*i/5, x=sx(tt); s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y1+4}" stroke="${c('--steel')}"/><text x="${x}" y="${y1+16}" text-anchor="middle">${f(tt,0)}</text>`; }
+    s+=`<text x="${x1}" y="${y1+30}" text-anchor="end">years from the assessment</text>`;
+    for(let i=1;i<=3;i++){ const m=ymax*i/4, y=sy(m); s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${c('--rule')}" stroke-dasharray="2 4"/><text x="${x0-6}" y="${y+4}" text-anchor="end">${f(m,ymax<10?2:0)}</text>`; }
+    s+=`<text x="${x0-6}" y="${y0-4}" text-anchor="end">MPa</text>`;
+    s+=`<line x1="${x0}" y1="${sy(d.P)}" x2="${x1}" y2="${sy(d.P)}" stroke="${c('--bad')}" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    s+=`<polyline points="${pts.map(p=>`${sx(p[0])},${sy(p[1])}`).join(' ')}" fill="none" stroke="${c('--accent')}" stroke-width="2"/>`;
+    s+=`<polyline points="${pts.map(p=>`${sx(p[0])},${sy(p[2])}`).join(' ')}" fill="none" stroke="${c('--ok')}" stroke-width="2"/>`;
+    [[d.RL1,c('--accent')],[d.RL2,c('--ok')]].forEach(([L,col])=>{ if(isFinite(L)&&L>0&&L<=xmax){ s+=`<circle cx="${sx(L)}" cy="${sy(d.P)}" r="4.5" fill="${col}"/><text x="${sx(L)}" y="${sy(d.P)-9}" text-anchor="middle" style="fill:${col}">${f(L,1)} y</text>`; } });
+    g.innerHTML=s;
+  }
+
+  let saved=null; try{ saved=JSON.parse(localStorage.getItem(STORE)); }catch(e){}
+  setInputs(saved||EXAMPLES[1]);
+  document.querySelectorAll('aside input, aside select, aside textarea').forEach(x=>x.addEventListener('input',compute));
+  document.querySelectorAll('aside select').forEach(x=>x.addEventListener('change',compute));
+  $('btnExample').addEventListener('click',()=>{setInputs(EXAMPLES[$('exsel').value]);compute();});
+  $('btnClear').addEventListener('click',()=>{setInputs(BASE); compute();});
+  $('btnHow').addEventListener('click',()=>$('howto').scrollIntoView({behavior:'smooth'}));
+  $('btnBg').addEventListener('click',()=>$('background').scrollIntoView({behavior:'smooth'}));
+  $('btnPrint').addEventListener('click',()=>window.print());
+  if(window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',compute);
+  compute();
+})();
+</script>
+</body>
+</html>

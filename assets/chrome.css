@@ -37,3 +37,6 @@ footer .fnav a:hover{color:var(--accent);text-decoration:underline}
 .beta-bar a{color:var(--accent)}
 .beta-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--panel,#fff);background:var(--brass,#8A6320);border-radius:3px;padding:1px 7px;margin-right:6px;vertical-align:1px}
 @media print{.beta-bar{display:none}}
+
+/* Colour accents for article section heads (Dec 2026) */
+main h2{color:var(--accent);border-left:4px solid var(--brass,#8A6320);padding:4px 0 4px 12px;background:linear-gradient(90deg,var(--accent-soft,#E7EAF3),transparent 85%);border-radius:0 6px 6px 0}

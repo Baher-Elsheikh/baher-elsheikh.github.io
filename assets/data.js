@@ -236,10 +236,14 @@ const TOOLS = [
     codes: "API 510; API 570; ASME VIII-1 UG-27; ASME B31.3", codeList: ["API 510", "API 570"], url: "calculators/remaining-life/", status: "live", featured: true },
   { title: "Pipework vibration screening (EI, VDI 3842)", category: "Piping", area: "inspection-and-integrity",
     desc: "Measured vibration velocity against peak frequency, plotted on the EI Figure T7-2 criteria and the VDI 3842 guide curves, with the zone of each point.",
-    codes: "EI vibration guidelines Figure T7-2; VDI 3842", codeList: ["EI vibration guidelines", "VDI 3842"], url: "calculators/pipework-vibration/", status: "live", featured: false }
+    codes: "EI vibration guidelines Figure T7-2; VDI 3842", codeList: ["EI vibration guidelines", "VDI 3842"], url: "calculators/pipework-vibration/", status: "live", featured: false },
+  { title: "General metal loss (API 579-1 Part 4)", category: "Inspection", area: "inspection-and-integrity",
+    desc: "Level 1 and Level 2 fitness-for-service assessment of general metal loss in cylindrical shells and straight pipe: point readings or thickness profiles, MAWPr and remaining life. With Mohsin Shaikh.",
+    codes: "API 579-1/ASME FFS-1 Part 4; ASME B31.3", codeList: ["API 579-1", "ASME B31.3"], url: "calculators/api579-general-metal-loss/", status: "live", featured: true }
 ];
 
 const CODES = {
+  "API 579-1": "API 579-1/ASME FFS-1 Fitness-For-Service",
   "ASME VIII-1": "BPVC Section VIII, Division 1: rules for construction of pressure vessels",
   "ASME PCC-1": "Guidelines for pressure boundary bolted flange joint assembly",
   "ASME PCC-2": "Repair of pressure equipment and piping",
