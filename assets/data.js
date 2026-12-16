@@ -194,7 +194,7 @@ const TOOLS = [
   { title: "Heat exchanger tube minimum thickness", category: "Heat exchangers", area: "static-equipment",
     desc: "Required tube wall for internal and external pressure, U-bend thinning and tube-side hydrotest, with a wall-thickness gauge.",
     codes: "ASME VIII-1 UG-27, UG-28, UG-99; TEMA RCB-2.31", codeList: ["ASME VIII-1", "TEMA"],
-    url: "https://baher-elsheikh.github.io/Tube-Thickness-Calculator/", status: "live", featured: true },
+    url: "https://baherelsheikh.com/Tube-Thickness-Calculator/", status: "live", featured: true },
   { title: "Cylindrical shell thickness", category: "Pressure vessels", area: "static-equipment",
     desc: "Required thickness, MAWP and MAP new and cold, external pressure, forming strain, hydrotest pressure and MDMT for cylindrical shells.",
     codes: "ASME VIII-1 UG-16, UG-27, UG-28, UG-79, UG-99, UCS-66", codeList: ["ASME VIII-1"], url: "calculators/cylindrical-shell/", status: "live", featured: true },

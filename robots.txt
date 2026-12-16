@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://baher-elsheikh.github.io/sitemap.xml
+Sitemap: https://baherelsheikh.com/sitemap.xml
