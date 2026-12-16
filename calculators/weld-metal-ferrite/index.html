@@ -174,6 +174,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style>
 .diag{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 20px 12px;margin-bottom:22px}
@@ -288,6 +298,80 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1029" role="img" aria-label="Flow chart of the weld metal ferrite calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="74" rx="37" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Composition of base metal 1, base metal 2 and filler;</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">dilution D (typical for the process, or entered); share</text>
+<text x="205" y="73.5" class="fx" text-anchor="middle">s of base metal 1; target FN range</text>
+<rect x="40" y="114" width="330" height="101" rx="6" class="np"/>
+<text x="205" y="138.5" class="fx fb" text-anchor="middle">Equivalents (step 1)</text>
+<text x="205" y="153.5" class="fx" text-anchor="middle">Schaeffler: Creq = Cr + Mo + 1.5Si + 0.5Nb, Nieq = Ni +</text>
+<text x="205" y="168.5" class="fx" text-anchor="middle">30C + 0.5Mn. DeLong: Nieq = Ni + 30C + 30N + 0.5Mn.</text>
+<text x="205" y="183.5" class="fx" text-anchor="middle">WRC-1992: Creq = Cr + Mo + 0.7Nb, Nieq = Ni + 35C + 20N</text>
+<text x="205" y="198.5" class="fx" text-anchor="middle">+ 0.25Cu</text>
+<rect x="40" y="245" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="269.5" class="fx fb" text-anchor="middle">Weld metal by dilution (step 2)</text>
+<text x="205" y="284.5" class="fx" text-anchor="middle">Weld = (1 − D) filler + D [s base metal 1 + (1 − s)</text>
+<text x="205" y="299.5" class="fx" text-anchor="middle">base metal 2]</text>
+<rect x="40" y="346" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="370.5" class="fx fb" text-anchor="middle">WRC-1992 diagram (step 3)</text>
+<text x="205" y="385.5" class="fx" text-anchor="middle">Ferrite Number and solidification mode</text>
+<polygon points="205,432 370,472 205,512 40,472" class="nd"/>
+<text x="205" y="476" class="fx" text-anchor="middle">FN within the target range?</text>
+<rect x="450" y="444" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="468.5" class="fx fb" text-anchor="middle">Outside the target</text>
+<text x="585" y="483.5" class="fx" text-anchor="middle">Adjust the filler or the dilution</text>
+<polygon points="205,542 370,582 205,622 40,582" class="nd"/>
+<text x="205" y="586" class="fx" text-anchor="middle">Mode other than A?</text>
+<rect x="450" y="546.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="571" class="fx fb" text-anchor="middle">Mode A</text>
+<text x="585" y="586" class="fx" text-anchor="middle">Fully austenitic solidification: higher risk</text>
+<text x="585" y="601" class="fx" text-anchor="middle">of hot cracking</text>
+<rect x="40" y="652" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="676.5" class="fx fb" text-anchor="middle">DeLong diagram (step 4)</text>
+<text x="205" y="691.5" class="fx" text-anchor="middle">Ferrite Number, for information</text>
+<rect x="40" y="738" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="762.5" class="fx fb" text-anchor="middle">Schaeffler diagram (step 5)</text>
+<text x="205" y="777.5" class="fx" text-anchor="middle">Phase field and ferrite %</text>
+<polygon points="205,824 370,870 205,916 40,870" class="nd"/>
+<text x="205" y="866.5" class="fx" text-anchor="middle">No martensite and inside the</text>
+<text x="205" y="881.5" class="fx" text-anchor="middle">diagram?</text>
+<rect x="450" y="834.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="859" class="fx fb" text-anchor="middle">Martensite predicted</text>
+<text x="585" y="874" class="fx" text-anchor="middle">Use a more highly alloyed filler (e.g. 309L,</text>
+<text x="585" y="889" class="fx" text-anchor="middle">312) or reduce the dilution</text>
+<rect x="40" y="946" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="970.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="985.5" class="fx" text-anchor="middle">Weld metal meets the FN target, solidification mode and</text>
+<text x="205" y="1000.5" class="fx" text-anchor="middle">no martensite</text>
+<polyline points="205,84 205,114" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,215 205,245" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,316 205,346" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,402 205,432" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,512 205,542" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="523" class="fy">Yes</text>
+<polyline points="370,472 450,472" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="466" class="fy">No</text>
+<polyline points="205,622 205,652" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="633" class="fy">Yes</text>
+<polyline points="370,582 450,582" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="576" class="fy">No</text>
+<polyline points="205,708 205,738" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,794 205,824" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,916 205,946" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="927" class="fy">Yes</text>
+<polyline points="370,870 450,870" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="864" class="fy">No</text>
+</svg>
+      <figcaption>Steps of this calculator, with the Schaeffler, DeLong and WRC-1992 diagrams.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

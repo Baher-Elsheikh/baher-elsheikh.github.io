@@ -172,6 +172,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -291,6 +301,92 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1240" role="img" aria-label="Flow chart of the welded tube plug calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="74" rx="37" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Tube-side and shell-side pressure and temperature, test</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">pressure, tube OD and t, plug type (Fig. 1 or 2),</text>
+<text x="205" y="73.5" class="fx" text-anchor="middle">stresses, plug dimensions, weld leg a, C, E</text>
+<rect x="40" y="114" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="138.5" class="fx fb" text-anchor="middle">Design basis (step 1)</text>
+<text x="205" y="153.5" class="fx" text-anchor="middle">Design temperature = max(tube side, shell side); ID =</text>
+<text x="205" y="168.5" class="fx" text-anchor="middle">OD − 2t; d = ID − 0.5 mm (Fig. 1) or Ds (Fig. 2)</text>
+<rect x="40" y="215" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="239.5" class="fx fb" text-anchor="middle">Plug thickness (step 2), UG-34</text>
+<text x="205" y="254.5" class="fx" text-anchor="middle">t = d √(C P/(S E)) for the tube-side and the shell-side</text>
+<text x="205" y="269.5" class="fx" text-anchor="middle">pressure; Tp = max + CA</text>
+<polygon points="205,316 370,356 205,396 40,356" class="nd"/>
+<text x="205" y="360" class="fx" text-anchor="middle">tps ≥ Tp?</text>
+<rect x="450" y="328" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="352.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="367.5" class="fx" text-anchor="middle">Increase the plug solid thickness</text>
+<polygon points="205,426 370,466 205,506 40,466" class="nd"/>
+<text x="205" y="470" class="fx" text-anchor="middle">H ≥ tps + 4T?</text>
+<rect x="450" y="438" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="462.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="477.5" class="fx" text-anchor="middle">Increase the plug height (good practice)</text>
+<rect x="40" y="536" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="560.5" class="fx fb" text-anchor="middle">Fillet weld (step 4), UW-18(d)</text>
+<text x="205" y="575.5" class="fx" text-anchor="middle">Sw = 0.55 × lowest allowable (plug, tubesheet, and tube</text>
+<text x="205" y="590.5" class="fx" text-anchor="middle">for Fig. 1); F = 1.5 × π/4 d² × max pressure; τ = F/(π</text>
+<text x="205" y="605.5" class="fx" text-anchor="middle">d a)</text>
+<polygon points="205,652 370,692 205,732 40,692" class="nd"/>
+<text x="205" y="696" class="fx" text-anchor="middle">τ ≤ Sw and a ≥ 1.4t?</text>
+<rect x="450" y="664" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="688.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="703.5" class="fx" text-anchor="middle">Increase the weld leg a</text>
+<rect x="40" y="762" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="786.5" class="fx fb" text-anchor="middle">Weld throat stresses (step 5)</text>
+<text x="205" y="801.5" class="fx" text-anchor="middle">EN 1993-1-8 directional method, for information only</text>
+<rect x="40" y="848" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="872.5" class="fx fb" text-anchor="middle">Hydrotest (step 6)</text>
+<text x="205" y="887.5" class="fx" text-anchor="middle">t test = d √(C PT/(0.9 Sy E)); weld 1.5 PT π/4 d²/(π d</text>
+<text x="205" y="902.5" class="fx" text-anchor="middle">a) ≤ 0.55 × 0.9 Sy</text>
+<polygon points="205,949 370,995 205,1041 40,995" class="nd"/>
+<text x="205" y="991.5" class="fx" text-anchor="middle">Plug and weld adequate at</text>
+<text x="205" y="1006.5" class="fx" text-anchor="middle">test?</text>
+<rect x="450" y="967" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="991.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="1006.5" class="fx" text-anchor="middle">Increase the plug thickness or the weld leg</text>
+<rect x="40" y="1071" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="1095.5" class="fx fb" text-anchor="middle">PWHT (step 7)</text>
+<text x="205" y="1110.5" class="fx" text-anchor="middle">As required by the original equipment design</text>
+<rect x="40" y="1157" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="1181.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1196.5" class="fx" text-anchor="middle">Plug adequate when the thickness, height, weld and</text>
+<text x="205" y="1211.5" class="fx" text-anchor="middle">hydrotest checks pass</text>
+<polyline points="205,84 205,114" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,185 205,215" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,286 205,316" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,396 205,426" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="407" class="fy">Yes</text>
+<polyline points="370,356 450,356" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="350" class="fy">No</text>
+<polyline points="205,506 205,536" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="517" class="fy">Yes</text>
+<polyline points="370,466 450,466" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="460" class="fy">No</text>
+<polyline points="205,622 205,652" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,732 205,762" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="743" class="fy">Yes</text>
+<polyline points="370,692 450,692" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="686" class="fy">No</text>
+<polyline points="205,818 205,848" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,919 205,949" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1041 205,1071" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1052" class="fy">Yes</text>
+<polyline points="370,995 450,995" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="989" class="fy">No</text>
+<polyline points="205,1127 205,1157" class="fl" marker-end="url(#fa)"/>
+</svg>
+      <figcaption>Steps of this calculator, with the ASME VIII-1 UG-34 and UW-18 references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

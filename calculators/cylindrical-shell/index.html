@@ -170,6 +170,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -311,6 +321,150 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1981" role="img" aria-label="Flow chart of the cylindrical shell calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Shell geometry, material, allowable stresses,</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">pressures, MDMT, PWHT and forming data</text>
+<rect x="40" y="99" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="123.5" class="fx fb" text-anchor="middle">Design pressures (step 1)</text>
+<text x="205" y="138.5" class="fx" text-anchor="middle">P = Pi + Ps (static head over the tangent length, or</text>
+<text x="205" y="153.5" class="fx" text-anchor="middle">the inside diameter if horizontal); R = Di/2 + CA; tc =</text>
+<text x="205" y="168.5" class="fx" text-anchor="middle">tn − UT − CA</text>
+<rect x="40" y="215" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="239.5" class="fx fb" text-anchor="middle">Internal pressure, UG-27(c)</text>
+<text x="205" y="254.5" class="fx" text-anchor="middle">t1 (circumferential) and t2 (longitudinal), each + CA;</text>
+<text x="205" y="269.5" class="fx" text-anchor="middle">treq = max(t1, t2, 1.5 + CA) by UG-16(b)</text>
+<polygon points="205,316 370,356 205,396 40,356" class="nd"/>
+<text x="205" y="360" class="fx" text-anchor="middle">t ≤ R/2 and P ≤ 0.385 S E?</text>
+<rect x="450" y="320.5" width="270" height="71" rx="6" class="nd"/>
+<text x="585" y="345" class="fx fb" text-anchor="middle">Warning</text>
+<text x="585" y="360" class="fx" text-anchor="middle">UG-27(c) limits exceeded: use Mandatory</text>
+<text x="585" y="375" class="fx" text-anchor="middle">Appendix 1-2 (thick shells)</text>
+<polygon points="205,426 370,466 205,506 40,466" class="nd"/>
+<text x="205" y="470" class="fx" text-anchor="middle">tn − UT ≥ treq?</text>
+<rect x="450" y="438" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="462.5" class="fx fb" text-anchor="middle">Not accepted</text>
+<text x="585" y="477.5" class="fx" text-anchor="middle">Increase the nominal thickness tn</text>
+<rect x="40" y="536" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="560.5" class="fx fb" text-anchor="middle">Maximum allowable pressures (step 3)</text>
+<text x="205" y="575.5" class="fx" text-anchor="middle">MAWP = min(S E tc/(R + 0.6 tc), 2 S Ec tc/(R − 0.4 tc))</text>
+<text x="205" y="590.5" class="fx" text-anchor="middle">− Ps; MAP new and cold with St, tn − UT and Rn</text>
+<polygon points="205,637 370,677 205,717 40,677" class="nd"/>
+<text x="205" y="681" class="fx" text-anchor="middle">MAWP ≥ Pi?</text>
+<rect x="450" y="649" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="673.5" class="fx fb" text-anchor="middle">Not accepted</text>
+<text x="585" y="688.5" class="fx" text-anchor="middle">Increase the nominal thickness tn</text>
+<polygon points="205,747 370,793 205,839 40,793" class="nd"/>
+<text x="205" y="789.5" class="fx" text-anchor="middle">External pressure (full</text>
+<text x="205" y="804.5" class="fx" text-anchor="middle">vacuum or entered)?</text>
+<rect x="450" y="765" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="789.5" class="fx fb" text-anchor="middle">Step 4 skipped</text>
+<text x="585" y="804.5" class="fx" text-anchor="middle">No external pressure check</text>
+<rect x="40" y="869" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="893.5" class="fx fb" text-anchor="middle">External pressure, UG-28(c)</text>
+<text x="205" y="908.5" class="fx" text-anchor="middle">L/Do (limited to 0.05 to 50), Do/t with the corroded</text>
+<text x="205" y="923.5" class="fx" text-anchor="middle">thickness; factors A and B entered (B = A Em/2 left of</text>
+<text x="205" y="938.5" class="fx" text-anchor="middle">the curve)</text>
+<polygon points="205,985 370,1025 205,1065 40,1025" class="nd"/>
+<text x="205" y="1029" class="fx" text-anchor="middle">Do/t ≥ 10?</text>
+<rect x="450" y="997" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="1021.5" class="fx fb" text-anchor="middle">UG-28(c)(1)</text>
+<text x="585" y="1036.5" class="fx" text-anchor="middle">Pa = 4B / [3(Do/t)]</text>
+<rect x="40" y="1095" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="1119.5" class="fx fb" text-anchor="middle">UG-28(c)(2)</text>
+<text x="205" y="1134.5" class="fx" text-anchor="middle">Pa1 = [2.167/(Do/t) − 0.0833] B; S0 = min(2S, 0.9 Sy);</text>
+<text x="205" y="1149.5" class="fx" text-anchor="middle">Pa2 = (2 S0/(Do/t))[1 − 1/(Do/t)]; Pa = min(Pa1, Pa2)</text>
+<polygon points="205,1196 370,1236 205,1276 40,1236" class="nd"/>
+<text x="205" y="1240" class="fx" text-anchor="middle">Pa ≥ Pe?</text>
+<rect x="450" y="1208" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="1232.5" class="fx fb" text-anchor="middle">Not accepted</text>
+<text x="585" y="1247.5" class="fx" text-anchor="middle">Increase tn or add stiffening rings</text>
+<rect x="40" y="1306" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="1330.5" class="fx fb" text-anchor="middle">MDMT, Part UCS (step 5)</text>
+<text x="205" y="1345.5" class="fx" text-anchor="middle">MDMTe = MDMTa (Fig. UCS-66) − UCS-66.1 reduction −</text>
+<text x="205" y="1360.5" class="fx" text-anchor="middle">UCS-68(c) reduction, then min with −29 °C if UG-20(f)</text>
+<text x="205" y="1375.5" class="fx" text-anchor="middle">applies</text>
+<polygon points="205,1422 370,1475.5 205,1529 40,1475.5" class="nd"/>
+<text x="205" y="1464.5" class="fx" text-anchor="middle">MDMTs not colder than MDMTe,</text>
+<text x="205" y="1479.5" class="fx" text-anchor="middle">and no impact test by</text>
+<text x="205" y="1494.5" class="fx" text-anchor="middle">service or client?</text>
+<rect x="450" y="1440" width="270" height="71" rx="6" class="nd"/>
+<text x="585" y="1464.5" class="fx fb" text-anchor="middle">Impact test required</text>
+<text x="585" y="1479.5" class="fx" text-anchor="middle">Other materials: impact test rules of their</text>
+<text x="585" y="1494.5" class="fx" text-anchor="middle">own part (UHA-51, UNF-65)</text>
+<rect x="40" y="1559" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="1583.5" class="fx fb" text-anchor="middle">PWHT (step 6)</text>
+<text x="205" y="1598.5" class="fx" text-anchor="middle">Required if any selected criterion applies (UW-2(a),</text>
+<text x="205" y="1613.5" class="fx" text-anchor="middle">UCS-56, client); to be performed if the UCS-68(c)</text>
+<text x="205" y="1628.5" class="fx" text-anchor="middle">reduction was taken</text>
+<polygon points="205,1675 370,1721 205,1767 40,1721" class="nd"/>
+<text x="205" y="1717.5" class="fx" text-anchor="middle">ε = (50 tn/Rf)(1 − Rf/R0) ≤</text>
+<text x="205" y="1732.5" class="fx" text-anchor="middle">εmax?</text>
+<rect x="450" y="1693" width="270" height="56" rx="6" class="nd"/>
+<text x="585" y="1717.5" class="fx fb" text-anchor="middle">Forming strain, UG-79</text>
+<text x="585" y="1732.5" class="fx" text-anchor="middle">Heat treatment after forming required</text>
+<rect x="40" y="1797" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="1821.5" class="fx fb" text-anchor="middle">Hydrostatic test, UG-99(b)</text>
+<text x="205" y="1836.5" class="fx" text-anchor="middle">PT = 1.3 × MAWP × St/S and PT = 1.3 × Pi × St/S</text>
+<rect x="40" y="1883" width="330" height="86" rx="6" class="ng"/>
+<text x="205" y="1907.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1922.5" class="fx" text-anchor="middle">Thickness margin (tn − UT − treq)/(tn − UT); accepted</text>
+<text x="205" y="1937.5" class="fx" text-anchor="middle">when the internal pressure, MAWP and external pressure</text>
+<text x="205" y="1952.5" class="fx" text-anchor="middle">checks pass</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,185 205,215" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,286 205,316" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,396 205,426" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="407" class="fy">Yes</text>
+<polyline points="370,356 450,356" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="350" class="fy">No</text>
+<polyline points="585,391.5 585,417 205,417" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,506 205,536" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="517" class="fy">Yes</text>
+<polyline points="370,466 450,466" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="460" class="fy">No</text>
+<polyline points="205,607 205,637" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,717 205,747" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="728" class="fy">Yes</text>
+<polyline points="370,677 450,677" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="671" class="fy">No</text>
+<polyline points="205,839 205,869" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="850" class="fy">Yes</text>
+<polyline points="370,793 450,793" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="787" class="fy">No</text>
+<polyline points="720,793 738,793 738,1297 205,1297" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,955 205,985" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1065 205,1095" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1076" class="fy">No</text>
+<polyline points="370,1025 450,1025" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1019" class="fy">Yes</text>
+<polyline points="585,1053 585,1187 205,1187" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1166 205,1196" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1276 205,1306" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1287" class="fy">Yes</text>
+<polyline points="370,1236 450,1236" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1230" class="fy">No</text>
+<polyline points="205,1392 205,1422" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1529 205,1559" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1540" class="fy">Yes</text>
+<polyline points="370,1475.5 450,1475.5" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1469.5" class="fy">No</text>
+<polyline points="205,1645 205,1675" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1767 205,1797" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1778" class="fy">Yes</text>
+<polyline points="370,1721 450,1721" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1715" class="fy">No</text>
+<polyline points="205,1853 205,1883" class="fl" marker-end="url(#fa)"/>
+</svg>
+      <figcaption>Steps of this calculator, with the ASME Section VIII Division 1 paragraph references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

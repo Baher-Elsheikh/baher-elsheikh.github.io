@@ -174,6 +174,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -257,6 +267,113 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1383" role="img" aria-label="Flow chart of the remaining life and inspection interval calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Vessel or piping class, three thickness readings with</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">dates, design data or the required thickness</text>
+<polygon points="205,99 370,145 205,191 40,145" class="nd"/>
+<text x="205" y="141.5" class="fx" text-anchor="middle">Dates in order: initial,</text>
+<text x="205" y="156.5" class="fx" text-anchor="middle">previous, current?</text>
+<rect x="450" y="117" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="141.5" class="fx fb" text-anchor="middle">No result</text>
+<text x="585" y="156.5" class="fx" text-anchor="middle">Correct the dates</text>
+<rect x="40" y="221" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="245.5" class="fx fb" text-anchor="middle">Corrosion rates (step 1)</text>
+<text x="205" y="260.5" class="fx" text-anchor="middle">CR LT = (t initial − t actual) / years; CR ST = (t</text>
+<text x="205" y="275.5" class="fx" text-anchor="middle">previous − t actual) / years; CR = max(CR LT, CR ST)</text>
+<rect x="450" y="221" width="270" height="71" rx="6" class="nd"/>
+<text x="585" y="245.5" class="fx fb" text-anchor="middle">Check</text>
+<text x="585" y="260.5" class="fx" text-anchor="middle">CR ST above 1.5 CR LT: look for a process</text>
+<text x="585" y="275.5" class="fx" text-anchor="middle">change before using the interval</text>
+<rect x="40" y="322" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="346.5" class="fx fb" text-anchor="middle">Required thickness (step 2), without CA</text>
+<text x="205" y="361.5" class="fx" text-anchor="middle">Shell UG-27: PR / (SE − 0.6P); pipe B31.3: PD / 2(SE +</text>
+<text x="205" y="376.5" class="fx" text-anchor="middle">PY); or entered. t required = max(required, structural</text>
+<text x="205" y="391.5" class="fx" text-anchor="middle">minimum)</text>
+<polygon points="205,438 370,478 205,518 40,478" class="nd"/>
+<text x="205" y="482" class="fx" text-anchor="middle">t actual ≥ t required?</text>
+<rect x="450" y="442.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="467" class="fx fb" text-anchor="middle">Evaluate now</text>
+<text x="585" y="482" class="fx" text-anchor="middle">Repair, rerate or fitness for service per API</text>
+<text x="585" y="497" class="fx" text-anchor="middle">579-1</text>
+<rect x="40" y="548" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="572.5" class="fx fb" text-anchor="middle">Remaining life (step 3)</text>
+<text x="205" y="587.5" class="fx" text-anchor="middle">RL = (t actual − t required) / CR; retirement date =</text>
+<text x="205" y="602.5" class="fx" text-anchor="middle">current date + RL</text>
+<polygon points="205,652 370,692 205,732 40,692" class="nd"/>
+<text x="205" y="696" class="fx" text-anchor="middle">Pressure vessel?</text>
+<rect x="450" y="649" width="270" height="86" rx="6" class="np"/>
+<text x="585" y="673.5" class="fx fb" text-anchor="middle">API 510 6.5.1.1</text>
+<text x="585" y="688.5" class="fx" text-anchor="middle">Interval = min(RL/2, 10 years); RL under 4</text>
+<text x="585" y="703.5" class="fx" text-anchor="middle">years: min(RL, 2 years); external = min(5</text>
+<text x="585" y="718.5" class="fx" text-anchor="middle">years, interval)</text>
+<rect x="40" y="765" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="789.5" class="fx fb" text-anchor="middle">API 570 piping</text>
+<text x="205" y="804.5" class="fx" text-anchor="middle">Interval = min(RL/2, 5 years for Class 1, 10 years for</text>
+<text x="205" y="819.5" class="fx" text-anchor="middle">Class 2 and 3)</text>
+<rect x="40" y="866" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="890.5" class="fx fb" text-anchor="middle">Next inspection (step 4)</text>
+<text x="205" y="905.5" class="fx" text-anchor="middle">Due date = current date + interval; no measurable</text>
+<text x="205" y="920.5" class="fx" text-anchor="middle">corrosion: maximum interval</text>
+<polygon points="205,967 370,1013 205,1059 40,1013" class="nd"/>
+<text x="205" y="1009.5" class="fx" text-anchor="middle">Required thickness entered</text>
+<text x="205" y="1024.5" class="fx" text-anchor="middle">directly?</text>
+<rect x="450" y="985" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="1009.5" class="fx fb" text-anchor="middle">Step 5 skipped</text>
+<text x="585" y="1024.5" class="fx" text-anchor="middle">MAWP at the next inspection not calculated</text>
+<rect x="40" y="1089" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="1113.5" class="fx fb" text-anchor="middle">MAWP at the next inspection, API 510 7.3.3</text>
+<text x="205" y="1128.5" class="fx" text-anchor="middle">t = t actual − 2 × CR × interval; MAWP = SEt / (R +</text>
+<text x="205" y="1143.5" class="fx" text-anchor="middle">0.6t) or 2SEt / (D − 2Yt)</text>
+<polygon points="205,1190 370,1230 205,1270 40,1230" class="nd"/>
+<text x="205" y="1234" class="fx" text-anchor="middle">MAWP ≥ design pressure?</text>
+<rect x="450" y="1202" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="1226.5" class="fx fb" text-anchor="middle">Not accepted</text>
+<text x="585" y="1241.5" class="fx" text-anchor="middle">Shorten the interval or rerate</text>
+<rect x="40" y="1300" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="1324.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1339.5" class="fx" text-anchor="middle">Remaining life, retirement date and next inspection</text>
+<text x="205" y="1354.5" class="fx" text-anchor="middle">date</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,191 205,221" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="202" class="fy">Yes</text>
+<polyline points="370,145 450,145" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="139" class="fy">No</text>
+<polyline points="205,292 205,322" class="fl" marker-end="url(#fa)"/>
+<polyline points="370,256.5 450,256.5" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,408 205,438" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,518 205,548" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="529" class="fy">Yes</text>
+<polyline points="370,478 450,478" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="472" class="fy">No</text>
+<polyline points="205,619 205,652" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,732 205,765" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="743" class="fy">No</text>
+<polyline points="370,692 450,692" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="686" class="fy">Yes</text>
+<polyline points="585,735 585,857 205,857" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,836 205,866" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,937 205,967" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1059 205,1089" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1070" class="fy">No</text>
+<polyline points="370,1013 450,1013" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1007" class="fy">Yes</text>
+<polyline points="720,1013 738,1013 738,1291 205,1291" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1160 205,1190" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1270 205,1300" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1281" class="fy">Yes</text>
+<polyline points="370,1230 450,1230" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1224" class="fy">No</text>
+</svg>
+      <figcaption>Steps of this calculator, with the API 510 and API 570 paragraph references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

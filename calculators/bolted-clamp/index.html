@@ -177,6 +177,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -293,6 +303,109 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1480" role="img" aria-label="Flow chart of the bolted clamp calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Line design and operating pressure, sealant factor,</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">clamp geometry, materials, bolts</text>
+<rect x="40" y="99" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="123.5" class="fx fb" text-anchor="middle">Clamp design pressure (step 1)</text>
+<text x="205" y="138.5" class="fx" text-anchor="middle">Pi = k × Po (sealant injection); P = max(Pd, Pi)</text>
+<rect x="40" y="185" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="209.5" class="fx fb" text-anchor="middle">Main shell, UG-27(c)(1)</text>
+<text x="205" y="224.5" class="fx" text-anchor="middle">R = ID/2 + CA; t = PR / (Sf E − 0.6P) + CA</text>
+<polygon points="205,271 370,311 205,351 40,311" class="nd"/>
+<text x="205" y="315" class="fx" text-anchor="middle">ts ≥ t?</text>
+<rect x="450" y="283" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="307.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="322.5" class="fx" text-anchor="middle">Increase the shell thickness</text>
+<rect x="40" y="381" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="405.5" class="fx fb" text-anchor="middle">End plate, UG-34</text>
+<text x="205" y="420.5" class="fx" text-anchor="middle">t = ID √(C P / (Sf E)) + CA, flat plate on the clamp ID</text>
+<polygon points="205,467 370,507 205,547 40,507" class="nd"/>
+<text x="205" y="511" class="fx" text-anchor="middle">tp ≥ t?</text>
+<rect x="450" y="479" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="503.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="518.5" class="fx" text-anchor="middle">Increase the end plate thickness</text>
+<rect x="40" y="577" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="601.5" class="fx fb" text-anchor="middle">Separating force and moment (step 4)</text>
+<text x="205" y="616.5" class="fx" text-anchor="middle">F = P × ID × Lc; h = (C − ID)/2; M = F × h</text>
+<rect x="40" y="663" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="687.5" class="fx fb" text-anchor="middle">Lug thickness (step 5)</text>
+<text x="205" y="702.5" class="fx" text-anchor="middle">T req = 2.45 √(M / ((L − nD) Sf)), lug as a beam with Z</text>
+<text x="205" y="717.5" class="fx" text-anchor="middle">= L T²/6</text>
+<polygon points="205,764 370,804 205,844 40,804" class="nd"/>
+<text x="205" y="808" class="fx" text-anchor="middle">L − nD &gt; 0 and T ≥ T req?</text>
+<rect x="450" y="768.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="793" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="808" class="fx" text-anchor="middle">Increase the lug thickness or length, or</text>
+<text x="585" y="823" class="fx" text-anchor="middle">reduce the bolt holes</text>
+<rect x="40" y="874" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="898.5" class="fx fb" text-anchor="middle">Bolting (step 6)</text>
+<text x="205" y="913.5" class="fx" text-anchor="middle">Ab = root area (ASME PCC-1) or entered; Wm = F(1 + FS);</text>
+<text x="205" y="928.5" class="fx" text-anchor="middle">Wma = Ab Sb n</text>
+<polygon points="205,975 370,1015 205,1055 40,1015" class="nd"/>
+<text x="205" y="1019" class="fx" text-anchor="middle">Wm ≤ Wma?</text>
+<rect x="450" y="987" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="1011.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="1026.5" class="fx" text-anchor="middle">Increase the bolt size or number</text>
+<rect x="40" y="1085" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="1109.5" class="fx fb" text-anchor="middle">Lug at bolt-up (step 7, recommended)</text>
+<text x="205" y="1124.5" class="fx" text-anchor="middle">Am = Wm / Sb; W = 0.5(Am + n Ab) Sa; T req = 2.45 √(W h</text>
+<text x="205" y="1139.5" class="fx" text-anchor="middle">/ ((L − nD) Sfa))</text>
+<rect x="40" y="1186" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="1210.5" class="fx fb" text-anchor="middle">Bolt tightening (step 8, recommended)</text>
+<text x="205" y="1225.5" class="fx" text-anchor="middle">Sbsel / Sy within 40% to 70%; Sbsel ≥ 140 MPa; n Fb ≥</text>
+<text x="205" y="1240.5" class="fx" text-anchor="middle">Wm with Fb = Sbsel Ab; torque Tq = K d Fb / 1000</text>
+<polygon points="205,1287 370,1327 205,1367 40,1327" class="nd"/>
+<text x="205" y="1331" class="fx" text-anchor="middle">Steps 7 and 8 checks met?</text>
+<rect x="450" y="1291.5" width="270" height="71" rx="6" class="nd"/>
+<text x="585" y="1316" class="fx fb" text-anchor="middle">Review</text>
+<text x="585" y="1331" class="fx" text-anchor="middle">Recommended checks not met: review steps 7</text>
+<text x="585" y="1346" class="fx" text-anchor="middle">and 8</text>
+<rect x="40" y="1397" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="1421.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1436.5" class="fx" text-anchor="middle">Clamp adequate when the shell, end plate, lug and bolts</text>
+<text x="205" y="1451.5" class="fx" text-anchor="middle">pass (steps 2 to 6)</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,155 205,185" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,241 205,271" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,351 205,381" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="362" class="fy">Yes</text>
+<polyline points="370,311 450,311" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="305" class="fy">No</text>
+<polyline points="205,437 205,467" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,547 205,577" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="558" class="fy">Yes</text>
+<polyline points="370,507 450,507" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="501" class="fy">No</text>
+<polyline points="205,633 205,663" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,734 205,764" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,844 205,874" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="855" class="fy">Yes</text>
+<polyline points="370,804 450,804" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="798" class="fy">No</text>
+<polyline points="205,945 205,975" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1055 205,1085" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1066" class="fy">Yes</text>
+<polyline points="370,1015 450,1015" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1009" class="fy">No</text>
+<polyline points="205,1156 205,1186" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1257 205,1287" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1367 205,1397" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1378" class="fy">Yes</text>
+<polyline points="370,1327 450,1327" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1321" class="fy">No</text>
+<polyline points="585,1362.5 585,1388 205,1388" class="fl" marker-end="url(#fa)"/>
+</svg>
+      <figcaption>Steps of this calculator: simplified method (steps 2 to 6) and recommended checks (steps 7 and 8).</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

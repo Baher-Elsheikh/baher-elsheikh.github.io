@@ -174,6 +174,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -269,6 +279,116 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1550" role="img" aria-label="Flow chart of the formed head calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Head type, D, h or L and r, tn, thinning on forming,</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">CA, S, St, E, P, external pressure data</text>
+<rect x="40" y="99" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="123.5" class="fx fb" text-anchor="middle">Dimensions (step 1)</text>
+<text x="205" y="138.5" class="fx" text-anchor="middle">Dc = D + 2CA; Do = D + 2tn; thickness after forming =</text>
+<text x="205" y="153.5" class="fx" text-anchor="middle">tn (1 − thinning); tc = that − CA</text>
+<rect x="40" y="200" width="330" height="101" rx="6" class="np"/>
+<text x="205" y="224.5" class="fx fb" text-anchor="middle">Geometry factors (step 2), Appendix 1-4</text>
+<text x="205" y="239.5" class="fx" text-anchor="middle">Ellipsoidal: K = [2 + (Dc/2hc)²]/6, K = 1 for 2:1.</text>
+<text x="205" y="254.5" class="fx" text-anchor="middle">Hemispherical: L = Dc/2. Torispherical: M = [3 +</text>
+<text x="205" y="269.5" class="fx" text-anchor="middle">√(Lc/rc)]/4; standard F&amp;D: L = Do + CA, r = 0.06 Do +</text>
+<text x="205" y="284.5" class="fx" text-anchor="middle">CA</text>
+<rect x="40" y="331" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="355.5" class="fx fb" text-anchor="middle">Required thickness (step 3), UG-32</text>
+<text x="205" y="370.5" class="fx" text-anchor="middle">t = P Dc K / (2SE − 0.2P), P L / (2SE − 0.2P) or P Lc M</text>
+<text x="205" y="385.5" class="fx" text-anchor="middle">/ (2SE − 0.2P); minimum after forming t + CA</text>
+<polygon points="205,432 370,478 205,524 40,478" class="nd"/>
+<text x="205" y="474.5" class="fx" text-anchor="middle">Thickness after forming ≥ t</text>
+<text x="205" y="489.5" class="fx" text-anchor="middle">+ CA?</text>
+<rect x="450" y="442.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="467" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="482" class="fx" text-anchor="middle">Increase tn (ordered thickness (t + CA)/(1 −</text>
+<text x="585" y="497" class="fx" text-anchor="middle">thinning) shown)</text>
+<rect x="40" y="554" width="330" height="101" rx="6" class="np"/>
+<text x="205" y="578.5" class="fx fb" text-anchor="middle">Formula limits (step 4)</text>
+<text x="205" y="593.5" class="fx" text-anchor="middle">Ellipsoidal: Dc/2hc ≤ 3, tc/(K 0.9 Dc) ≥ 0.002.</text>
+<text x="205" y="608.5" class="fx" text-anchor="middle">Hemispherical: t ≤ 0.356 L, P ≤ 0.665 SE.</text>
+<text x="205" y="623.5" class="fx" text-anchor="middle">Torispherical: tc/L ≥ 0.002, r ≥ 0.06 Do, r ≥ 3 tn, L ≤</text>
+<text x="205" y="638.5" class="fx" text-anchor="middle">Do + CA</text>
+<polygon points="205,685 370,725 205,765 40,725" class="nd"/>
+<text x="205" y="729" class="fx" text-anchor="middle">All limits met?</text>
+<rect x="450" y="689.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="714" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="729" class="fx" text-anchor="middle">Limit not met (Appendix 1-4(f) for very thin</text>
+<text x="585" y="744" class="fx" text-anchor="middle">heads)</text>
+<rect x="40" y="795" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="819.5" class="fx fb" text-anchor="middle">MAWP and hydrotest (step 5)</text>
+<text x="205" y="834.5" class="fx" text-anchor="middle">Step 3 formula rearranged with tc; PT = 1.3 × MAWP ×</text>
+<text x="205" y="849.5" class="fx" text-anchor="middle">St/S, UG-99(b)</text>
+<polygon points="205,896 370,936 205,976 40,936" class="nd"/>
+<text x="205" y="940" class="fx" text-anchor="middle">MAWP ≥ P?</text>
+<rect x="450" y="908" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="932.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="947.5" class="fx" text-anchor="middle">MAWP below the design pressure</text>
+<polygon points="205,1006 370,1052 205,1098 40,1052" class="nd"/>
+<text x="205" y="1048.5" class="fx" text-anchor="middle">External pressure (full</text>
+<text x="205" y="1063.5" class="fx" text-anchor="middle">vacuum or entered)?</text>
+<rect x="450" y="1024" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="1048.5" class="fx fb" text-anchor="middle">Step 6 skipped</text>
+<text x="585" y="1063.5" class="fx" text-anchor="middle">No external pressure check</text>
+<rect x="40" y="1128" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="1152.5" class="fx fb" text-anchor="middle">External pressure, UG-33</text>
+<text x="205" y="1167.5" class="fx" text-anchor="middle">Ro = K1 Do (Table UG-33.1), Do/2 or crown radius; A =</text>
+<text x="205" y="1182.5" class="fx" text-anchor="middle">0.125/(Ro/tc); Pa = B/(Ro/tc), or 0.0625 E/(Ro/tc)²</text>
+<text x="205" y="1197.5" class="fx" text-anchor="middle">left of the curve</text>
+<rect x="40" y="1244" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="1268.5" class="fx fb" text-anchor="middle">Ellipsoidal and torispherical</text>
+<text x="205" y="1283.5" class="fx" text-anchor="middle">Thickness for 1.67 Pe from the internal formula with E</text>
+<text x="205" y="1298.5" class="fx" text-anchor="middle">= 1, compared with tc</text>
+<polygon points="205,1345 370,1391 205,1437 40,1391" class="nd"/>
+<text x="205" y="1387.5" class="fx" text-anchor="middle">Pa ≥ Pe (and tc ≥ thickness</text>
+<text x="205" y="1402.5" class="fx" text-anchor="middle">for 1.67 Pe)?</text>
+<rect x="450" y="1363" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="1387.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="1402.5" class="fx" text-anchor="middle">Increase tn, then read B again</text>
+<rect x="40" y="1467" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="1491.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1506.5" class="fx" text-anchor="middle">Head acceptable when the thickness, limits, MAWP and</text>
+<text x="205" y="1521.5" class="fx" text-anchor="middle">external pressure checks pass</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,170 205,200" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,301 205,331" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,402 205,432" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,524 205,554" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="535" class="fy">Yes</text>
+<polyline points="370,478 450,478" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="472" class="fy">No</text>
+<polyline points="205,655 205,685" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,765 205,795" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="776" class="fy">Yes</text>
+<polyline points="370,725 450,725" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="719" class="fy">No</text>
+<polyline points="205,866 205,896" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,976 205,1006" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="987" class="fy">Yes</text>
+<polyline points="370,936 450,936" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="930" class="fy">No</text>
+<polyline points="205,1098 205,1128" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1109" class="fy">Yes</text>
+<polyline points="370,1052 450,1052" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1046" class="fy">No</text>
+<polyline points="720,1052 738,1052 738,1458 205,1458" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1214 205,1244" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1315 205,1345" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1437 205,1467" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1448" class="fy">Yes</text>
+<polyline points="370,1391 450,1391" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1385" class="fy">No</text>
+</svg>
+      <figcaption>Steps of this calculator, with the ASME VIII-1 UG-32, UG-33, Appendix 1-4 and UG-99 references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

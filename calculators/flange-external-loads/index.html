@@ -175,6 +175,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -273,6 +283,87 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1083" role="img" aria-label="Flow chart of the flange external loads check" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="74" rx="37" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Method (UG-44(b) or Code Case 2901-1), pressures,</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">flange rating PR, gasket dimensions, FM, piping loads,</text>
+<text x="205" y="73.5" class="fx" text-anchor="middle">nozzle axis</text>
+<rect x="40" y="114" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="138.5" class="fx fb" text-anchor="middle">Loads at the flange (step 1)</text>
+<text x="205" y="153.5" class="fx" text-anchor="middle">FE = axial tensile force along the nozzle axis (0 if</text>
+<text x="205" y="168.5" class="fx" text-anchor="middle">compressive); ME = resultant bending moment, with</text>
+<text x="205" y="183.5" class="fx" text-anchor="middle">torsion if selected: √(Mb² + Mt²)</text>
+<polygon points="205,230 370,270 205,310 40,270" class="nd"/>
+<text x="205" y="274" class="fx" text-anchor="middle">G entered?</text>
+<rect x="450" y="242" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="266.5" class="fx fb" text-anchor="middle">Gasket reaction diameter</text>
+<text x="585" y="281.5" class="fx" text-anchor="middle">Entered value used</text>
+<rect x="40" y="340" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="364.5" class="fx fb" text-anchor="middle">Gasket reaction diameter, Table 2-5.2</text>
+<text x="205" y="379.5" class="fx" text-anchor="middle">N = (GO − GI)/2, bo = N/2; bo &gt; 6 mm: b = 2.5 √bo, G =</text>
+<text x="205" y="394.5" class="fx" text-anchor="middle">GO − 2b; else G = (GO + GI)/2</text>
+<rect x="40" y="441" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="465.5" class="fx fb" text-anchor="middle">Pressure rating (step 3)</text>
+<text x="205" y="480.5" class="fx" text-anchor="middle">PD = P (MAWP or design pressure) + static pressure on</text>
+<text x="205" y="495.5" class="fx" text-anchor="middle">the flange</text>
+<polygon points="205,542 370,582 205,622 40,582" class="nd"/>
+<text x="205" y="586" class="fx" text-anchor="middle">PD ≤ PR?</text>
+<rect x="450" y="554" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="578.5" class="fx fb" text-anchor="middle">Not acceptable</text>
+<text x="585" y="593.5" class="fx" text-anchor="middle">Select a higher class</text>
+<rect x="40" y="652" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="676.5" class="fx fb" text-anchor="middle">External loads (step 4)</text>
+<text x="205" y="691.5" class="fx" text-anchor="middle">U = (16 ME + 4 FE G) / {πG³[(PR − PD) + FM PR]}; same</text>
+<text x="205" y="706.5" class="fx" text-anchor="middle">as PD + (16 ME + 4 FE G)/(πG³) ≤ (1 + FM)PR; allowable</text>
+<text x="205" y="721.5" class="fx" text-anchor="middle">ME and FE</text>
+<polygon points="205,768 370,808 205,848 40,808" class="nd"/>
+<text x="205" y="812" class="fx" text-anchor="middle">U ≤ 1?</text>
+<rect x="450" y="772.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="797" class="fx fb" text-anchor="middle">Not acceptable</text>
+<text x="585" y="812" class="fx" text-anchor="middle">Reduce the loads, use a higher class or Code</text>
+<text x="585" y="827" class="fx" text-anchor="middle">Case 2901-1</text>
+<polygon points="205,878 370,931.5 205,985 40,931.5" class="nd"/>
+<text x="205" y="920.5" class="fx" text-anchor="middle">Welding neck flange, bolting</text>
+<text x="205" y="935.5" class="fx" text-anchor="middle">at least SA-193 B8 Cl. 2,</text>
+<text x="205" y="950.5" class="fx" text-anchor="middle">PCC-1 Appendix O assembly?</text>
+<rect x="450" y="903.5" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="928" class="fx fb" text-anchor="middle">Method does not apply</text>
+<text x="585" y="943" class="fx" text-anchor="middle">All three conditions must be confirmed</text>
+<rect x="40" y="1015" width="330" height="56" rx="6" class="ng"/>
+<text x="205" y="1039.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1054.5" class="fx" text-anchor="middle">Flange acceptable for the external loads</text>
+<polyline points="205,84 205,114" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,200 205,230" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,310 205,340" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="321" class="fy">No</text>
+<polyline points="370,270 450,270" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="264" class="fy">Yes</text>
+<polyline points="585,298 585,432 205,432" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,411 205,441" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,512 205,542" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,622 205,652" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="633" class="fy">Yes</text>
+<polyline points="370,582 450,582" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="576" class="fy">No</text>
+<polyline points="205,738 205,768" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,848 205,878" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="859" class="fy">Yes</text>
+<polyline points="370,808 450,808" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="802" class="fy">No</text>
+<polyline points="205,985 205,1015" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="996" class="fy">Yes</text>
+<polyline points="370,931.5 450,931.5" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="925.5" class="fy">No</text>
+</svg>
+      <figcaption>Steps of this calculator, with the ASME VIII-1 UG-44(b) and Code Case 2901-1 references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

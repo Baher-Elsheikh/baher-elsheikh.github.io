@@ -181,6 +181,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -301,6 +311,98 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1071" role="img" aria-label="Flow chart of the pressure relief valve sizing" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="74" rx="37" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Service, units, relieving rate, fluid properties, set</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">pressure, overpressure, back pressure, Kd, Kb or Kw,</text>
+<text x="205" y="73.5" class="fx" text-anchor="middle">rupture disk (Kc = 0.9)</text>
+<polygon points="205,114 370,154 205,194 40,154" class="nd"/>
+<text x="205" y="158" class="fx" text-anchor="middle">Gas or vapour?</text>
+<rect x="450" y="118.5" width="270" height="71" rx="6" class="np"/>
+<text x="585" y="143" class="fx fb" text-anchor="middle">Liquid, API 520 Part I</text>
+<text x="585" y="158" class="fx" text-anchor="middle">P1 = Ps (1 + overpressure); A = 11.78 Q/(Kd</text>
+<text x="585" y="173" class="fx" text-anchor="middle">Kw Kc Kv) √(G/(P1 − P2))</text>
+<rect x="40" y="231.5" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="256" class="fx fb" text-anchor="middle">Gas: relieving pressure</text>
+<text x="205" y="271" class="fx" text-anchor="middle">P1 = Ps (1 + overpressure) + Patm; critical ratio rc =</text>
+<text x="205" y="286" class="fx" text-anchor="middle">[2/(k + 1)]^(k/(k − 1))</text>
+<rect x="450" y="224" width="270" height="86" rx="6" class="np"/>
+<text x="585" y="248.5" class="fx fb" text-anchor="middle">Viscosity correction</text>
+<text x="585" y="263.5" class="fx" text-anchor="middle">Re = 18800 Q G/(μ √A) with the orifice area;</text>
+<text x="585" y="278.5" class="fx" text-anchor="middle">Kv from Re; area found again until it fits</text>
+<text x="585" y="293.5" class="fx" text-anchor="middle">the orifice</text>
+<polygon points="205,340 370,380 205,420 40,380" class="nd"/>
+<text x="205" y="384" class="fx" text-anchor="middle">Pb/P1 ≤ rc (critical flow)?</text>
+<rect x="450" y="344.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="369" class="fx fb" text-anchor="middle">Subcritical flow</text>
+<text x="585" y="384" class="fx" text-anchor="middle">Not covered: use the API 520 subcritical</text>
+<text x="585" y="399" class="fx" text-anchor="middle">method (F2)</text>
+<rect x="40" y="450" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="474.5" class="fx fb" text-anchor="middle">Gas area, API 520 Part I</text>
+<text x="205" y="489.5" class="fx" text-anchor="middle">C = 0.03948 √{k [2/(k + 1)]^((k + 1)/(k − 1))}; A =</text>
+<text x="205" y="504.5" class="fx" text-anchor="middle">W/(C Kd P1 Kb Kc) √(T Z/M)</text>
+<rect x="40" y="551" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="575.5" class="fx fb" text-anchor="middle">Orifice (step 4), API 526</text>
+<text x="205" y="590.5" class="fx" text-anchor="middle">Smallest orifice with area ≥ required, or the letter</text>
+<text x="205" y="605.5" class="fx" text-anchor="middle">selected, or the manufacturer area entered</text>
+<polygon points="205,652 370,692 205,732 40,692" class="nd"/>
+<text x="205" y="696" class="fx" text-anchor="middle">Required area ≤ orifice T?</text>
+<rect x="450" y="664" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="688.5" class="fx fb" text-anchor="middle">Too large</text>
+<text x="585" y="703.5" class="fx" text-anchor="middle">Use more than one valve</text>
+<polygon points="205,762 370,802 205,842 40,802" class="nd"/>
+<text x="205" y="806" class="fx" text-anchor="middle">Selected area ≥ required?</text>
+<rect x="450" y="774" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="798.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="813.5" class="fx" text-anchor="middle">Select a larger orifice</text>
+<rect x="40" y="872" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="896.5" class="fx fb" text-anchor="middle">Capacity (step 5)</text>
+<text x="205" y="911.5" class="fx" text-anchor="middle">Rated capacity with the selected area; capacity /</text>
+<text x="205" y="926.5" class="fx" text-anchor="middle">required; liquid: ASME XIII check W = 5.092 Kd A √(ΔP</text>
+<text x="205" y="941.5" class="fx" text-anchor="middle">ρ)</text>
+<rect x="450" y="879.5" width="270" height="71" rx="6" class="nd"/>
+<text x="585" y="904" class="fx fb" text-anchor="middle">Oversized</text>
+<text x="585" y="919" class="fx" text-anchor="middle">Orifice more than one size above the smallest</text>
+<text x="585" y="934" class="fx" text-anchor="middle">that fits: risk of chatter</text>
+<rect x="40" y="988" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="1012.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1027.5" class="fx" text-anchor="middle">Valve adequate when the capacity is at least the</text>
+<text x="205" y="1042.5" class="fx" text-anchor="middle">required rate</text>
+<polyline points="205,84 205,114" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,194 205,231.5" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="205" class="fy">Yes</text>
+<polyline points="370,154 450,154" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="148" class="fy">No</text>
+<polyline points="585,189.5 585,224" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,302.5 205,340" class="fl" marker-end="url(#fa)"/>
+<polyline points="370,267 450,267" class="fl" marker-end="url(#fa)"/>
+<polyline points="720,267 738,267 738,542 205,542" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,420 205,450" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="431" class="fy">Yes</text>
+<polyline points="370,380 450,380" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="374" class="fy">No</text>
+<polyline points="205,521 205,551" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,622 205,652" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,732 205,762" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="743" class="fy">Yes</text>
+<polyline points="370,692 450,692" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="686" class="fy">No</text>
+<polyline points="205,842 205,872" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="853" class="fy">Yes</text>
+<polyline points="370,802 450,802" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="796" class="fy">No</text>
+<polyline points="205,958 205,988" class="fl" marker-end="url(#fa)"/>
+<polyline points="370,915 450,915" class="fl" marker-end="url(#fa)"/>
+</svg>
+      <figcaption>Steps of this calculator, with the API 520 Part I, API 526 and ASME XIII references. Constants shown in SI units.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

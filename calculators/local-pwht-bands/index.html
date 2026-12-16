@@ -174,6 +174,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -245,6 +255,68 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 877" role="img" aria-label="Flow chart of the local PWHT band calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Outside diameter, thickness, weld width, soak</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">temperature, P-Number</text>
+<rect x="40" y="99" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="123.5" class="fx fb" text-anchor="middle">Geometry (step 1)</text>
+<text x="205" y="138.5" class="fx" text-anchor="middle">R = OD/2 − t; characteristic length √(Rt)</text>
+<rect x="40" y="185" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="209.5" class="fx fb" text-anchor="middle">Soak band (step 2), UW-40, UCS-56, WRC 452</text>
+<text x="205" y="224.5" class="fx" text-anchor="middle">SB = W + 2 min(t, 50 mm)</text>
+<rect x="40" y="271" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="295.5" class="fx fb" text-anchor="middle">Heated and gradient control bands (step 3)</text>
+<text x="205" y="310.5" class="fx" text-anchor="middle">WRC 452 / AWS D10.10: HB = SB + 4√(Rt); GCB = HB +</text>
+<text x="205" y="325.5" class="fx" text-anchor="middle">4√(Rt); HB edge at least 0.5 × soak temperature</text>
+<rect x="40" y="372" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="396.5" class="fx fb" text-anchor="middle">PD 5500 / AS 1210 (step 4)</text>
+<text x="205" y="411.5" class="fx" text-anchor="middle">HB = 5√(Rt), GCB = 10√(Rt), centred on the weld</text>
+<polygon points="205,458 370,498 205,538 40,498" class="nd"/>
+<text x="205" y="502" class="fx" text-anchor="middle">P-No. 1?</text>
+<rect x="450" y="462.5" width="270" height="71" rx="6" class="np"/>
+<text x="585" y="487" class="fx fb" text-anchor="middle">Other P-Numbers</text>
+<text x="585" y="502" class="fx" text-anchor="middle">Use the applicable UCS-56 table for holding</text>
+<text x="585" y="517" class="fx" text-anchor="middle">time, temperature and rates</text>
+<rect x="40" y="568" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="592.5" class="fx fb" text-anchor="middle">Holding time and rates (step 5), UCS-56</text>
+<text x="205" y="607.5" class="fx" text-anchor="middle">Hold max(15 min, 60 t/25) up to 50 mm, else 120 + 15(t</text>
+<text x="205" y="622.5" class="fx" text-anchor="middle">− 50)/25 min; heating 222/(t/25) and cooling 278/(t/25)</text>
+<text x="205" y="637.5" class="fx" text-anchor="middle">°C/h, not below 55</text>
+<polygon points="205,684 370,724 205,764 40,724" class="nd"/>
+<text x="205" y="728" class="fx" text-anchor="middle">Soak temperature ≥ 595 °C?</text>
+<rect x="450" y="696" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="720.5" class="fx fb" text-anchor="middle">Too low</text>
+<text x="585" y="735.5" class="fx" text-anchor="middle">Below the 595 °C minimum for P-No. 1</text>
+<rect x="40" y="794" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="818.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="833.5" class="fx" text-anchor="middle">Band widths each side of the weld, holding time and</text>
+<text x="205" y="848.5" class="fx" text-anchor="middle">rates</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,155 205,185" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,241 205,271" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,342 205,372" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,428 205,458" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,538 205,568" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="549" class="fy">Yes</text>
+<polyline points="370,498 450,498" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="492" class="fy">No</text>
+<polyline points="720,498 738,498 738,785 205,785" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,654 205,684" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,764 205,794" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="775" class="fy">Yes</text>
+<polyline points="370,724 450,724" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="718" class="fy">No</text>
+</svg>
+      <figcaption>Steps of this calculator, with the WRC 452, ASME VIII-1 and PD 5500 references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

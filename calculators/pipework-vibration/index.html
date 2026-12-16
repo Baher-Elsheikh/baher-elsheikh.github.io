@@ -174,6 +174,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style>
 :root{
@@ -308,6 +318,73 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 886" role="img" aria-label="Flow chart of the pipework vibration screening" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Up to 20 measured points: frequency f in Hz and</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">velocity V in mm/s RMS</text>
+<polygon points="205,99 370,139 205,179 40,139" class="nd"/>
+<text x="205" y="143" class="fx" text-anchor="middle">f ≥ 300 Hz?</text>
+<rect x="450" y="111" width="270" height="56" rx="6" class="nd"/>
+<text x="585" y="135.5" class="fx fb" text-anchor="middle">EI: high frequency</text>
+<text x="585" y="150.5" class="fx" text-anchor="middle">Outside Figure T7-2: seek specialist advice</text>
+<rect x="40" y="209" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="233.5" class="fx fb" text-anchor="middle">EI Figure T7-2 (step 2)</text>
+<text x="205" y="248.5" class="fx" text-anchor="middle">log V = (log f + a)/b; concern line a = 0.48017, b =</text>
+<text x="205" y="263.5" class="fx" text-anchor="middle">2.127612; problem line a = 1.871083, b = 2.084547</text>
+<polygon points="205,310 370,350 205,390 40,350" class="nd"/>
+<text x="205" y="354" class="fx" text-anchor="middle">V ≥ problem line?</text>
+<rect x="450" y="322" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="346.5" class="fx fb" text-anchor="middle">EI: Problem</text>
+<text x="585" y="361.5" class="fx" text-anchor="middle">Corrective action is needed</text>
+<polygon points="205,420 370,460 205,500 40,460" class="nd"/>
+<text x="205" y="464" class="fx" text-anchor="middle">V ≥ concern line?</text>
+<rect x="450" y="432" width="270" height="56" rx="6" class="nd"/>
+<text x="585" y="456.5" class="fx fb" text-anchor="middle">EI: Concern</text>
+<text x="585" y="471.5" class="fx" text-anchor="middle">Detailed assessment or monitoring</text>
+<rect x="40" y="530" width="330" height="41" rx="6" class="ng"/>
+<text x="205" y="554.5" class="fx fb" text-anchor="middle">EI: Acceptable</text>
+<rect x="40" y="601" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="625.5" class="fx fb" text-anchor="middle">VDI 3842 (step 3)</text>
+<text x="205" y="640.5" class="fx" text-anchor="middle">Lines V = A f^0.5 with A = 10, 4, 2, 1 (lines 1 to 4)</text>
+<rect x="40" y="687" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="711.5" class="fx fb" text-anchor="middle">VDI 3842 zone</text>
+<text x="205" y="726.5" class="fx" text-anchor="middle">Named by the line below the point: Danger, Correction,</text>
+<text x="205" y="741.5" class="fx" text-anchor="middle">Marginal, Design, Below design; flagged outside 1 to</text>
+<text x="205" y="756.5" class="fx" text-anchor="middle">316 Hz or mm/s</text>
+<rect x="40" y="803" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="827.5" class="fx fb" text-anchor="middle">All points (step 4)</text>
+<text x="205" y="842.5" class="fx" text-anchor="middle">EI and VDI 3842 zone of every point; charts coloured by</text>
+<text x="205" y="857.5" class="fx" text-anchor="middle">zone</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,179 205,209" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="190" class="fy">No</text>
+<polyline points="370,139 450,139" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="133" class="fy">Yes</text>
+<polyline points="720,139 738,139 738,592 205,592" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,280 205,310" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,390 205,420" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="401" class="fy">No</text>
+<polyline points="370,350 450,350" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="344" class="fy">Yes</text>
+<polyline points="720,350 746,350 746,592 205,592" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,500 205,530" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="511" class="fy">No</text>
+<polyline points="370,460 450,460" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="454" class="fy">Yes</text>
+<polyline points="720,460 754,460 754,592 205,592" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,571 205,601" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,657 205,687" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,773 205,803" class="fl" marker-end="url(#fa)"/>
+</svg>
+      <figcaption>Steps of this calculator, with the EI guidelines (Figure T7-2) and VDI 3842 references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

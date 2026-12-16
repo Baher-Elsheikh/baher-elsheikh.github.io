@@ -174,6 +174,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -290,6 +300,116 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1580" role="img" aria-label="Flow chart of the non-standard flange calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Flange type (integral, loose with hub, ring), pressure,</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">A, B, C, t, g0, g1, h, gasket, bolts, stresses, modulus</text>
+<rect x="40" y="99" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="123.5" class="fx fb" text-anchor="middle">Gasket (step 1), Table 2-5.2</text>
+<text x="205" y="138.5" class="fx" text-anchor="middle">N = (GO − GI)/2; bo = N/2 or entered; b = 2.5√bo if bo</text>
+<text x="205" y="153.5" class="fx" text-anchor="middle">&gt; 6 mm, else bo; G = GO − 2b or (GO + GI)/2</text>
+<rect x="40" y="200" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="224.5" class="fx fb" text-anchor="middle">Bolt loads (step 2), 2-5</text>
+<text x="205" y="239.5" class="fx" text-anchor="middle">H = 0.785 G² P; HP = 2b × 3.14 G m P; Wm1 = H + HP; Wm2</text>
+<text x="205" y="254.5" class="fx" text-anchor="middle">= 3.14 b G y; Am = max(Wm1/Sb, Wm2/Sa); Ab = n × root</text>
+<text x="205" y="269.5" class="fx" text-anchor="middle">area</text>
+<polygon points="205,316 370,356 205,396 40,356" class="nd"/>
+<text x="205" y="360" class="fx" text-anchor="middle">Ab ≥ Am?</text>
+<rect x="450" y="328" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="352.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="367.5" class="fx" text-anchor="middle">Increase the bolt size or number</text>
+<rect x="40" y="426" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="450.5" class="fx fb" text-anchor="middle">Moments (step 3), Table 2-6</text>
+<text x="205" y="465.5" class="fx" text-anchor="middle">MD, MG, MT from HD, HG, HT and arms hD, hG, hT; Mo =</text>
+<text x="205" y="480.5" class="fx" text-anchor="middle">(MD + MG + MT) × bolt spacing factor; seating Mo′ = W</text>
+<text x="205" y="495.5" class="fx" text-anchor="middle">(C − G)/2, W = 0.5(Am + Ab) Sa</text>
+<rect x="40" y="542" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="566.5" class="fx fb" text-anchor="middle">Flange factors (step 4)</text>
+<text x="205" y="581.5" class="fx" text-anchor="middle">K = A/B; Y, T, U, Z; F or FL, V or VL, f from g1/g0 and</text>
+<text x="205" y="596.5" class="fx" text-anchor="middle">h/ho (Fig. 2-7.1 by equation), ho = √(B g0); e, d, L</text>
+<rect x="40" y="643" width="330" height="101" rx="6" class="np"/>
+<text x="205" y="667.5" class="fx fb" text-anchor="middle">Stresses (steps 5 and 6), 2-7 and 2-8</text>
+<text x="205" y="682.5" class="fx" text-anchor="middle">SH = f M/(L g1² B); SR = (1.333 t e + 1) M/(L t² B); ST</text>
+<text x="205" y="697.5" class="fx" text-anchor="middle">= Y M/(t² B) − Z SR (ring: ST = Y M/(t² B)). Limits: SH</text>
+<text x="205" y="712.5" class="fx" text-anchor="middle">≤ 1.5S (integral: min(1.5S, 2.5Sn)); SR, ST, (SH +</text>
+<text x="205" y="727.5" class="fx" text-anchor="middle">SR)/2, (SH + ST)/2 ≤ S</text>
+<polygon points="205,774 370,820 205,866 40,820" class="nd"/>
+<text x="205" y="816.5" class="fx" text-anchor="middle">All limits met at seating</text>
+<text x="205" y="831.5" class="fx" text-anchor="middle">(Sfa) and operating (Sf)?</text>
+<rect x="450" y="792" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="816.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="831.5" class="fx" text-anchor="middle">Revise the flange dimensions</text>
+<rect x="40" y="896" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="920.5" class="fx fb" text-anchor="middle">Rigidity and hub (step 7), 2-14</text>
+<text x="205" y="935.5" class="fx" text-anchor="middle">J = 52.14 V M/(L E g0² K ho), K = 0.3 integral, 0.2</text>
+<text x="205" y="950.5" class="fx" text-anchor="middle">loose; ring: J = 109.4 M/(E t³ KL ln K). Integral: g0 ≥</text>
+<text x="205" y="965.5" class="fx" text-anchor="middle">P(B/2 + CA)/(Sn − 0.6P) + CA</text>
+<polygon points="205,1012 370,1058 205,1104 40,1058" class="nd"/>
+<text x="205" y="1054.5" class="fx" text-anchor="middle">J ≤ 1 (both cases) and hub</text>
+<text x="205" y="1069.5" class="fx" text-anchor="middle">thickness met?</text>
+<rect x="450" y="1030" width="270" height="56" rx="6" class="nb"/>
+<text x="585" y="1054.5" class="fx fb" text-anchor="middle">Not adequate</text>
+<text x="585" y="1069.5" class="fx" text-anchor="middle">Increase the flange or hub thickness</text>
+<polygon points="205,1134 370,1187.5 205,1241 40,1187.5" class="nd"/>
+<text x="205" y="1176.5" class="fx" text-anchor="middle">Integral flange with bolt</text>
+<text x="205" y="1191.5" class="fx" text-anchor="middle">yield, assembly % and flange</text>
+<text x="205" y="1206.5" class="fx" text-anchor="middle">yield entered?</text>
+<rect x="450" y="1159.5" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="1184" class="fx fb" text-anchor="middle">Step 8 not run</text>
+<text x="585" y="1199" class="fx" text-anchor="middle">WRC 538 check needs these inputs</text>
+<rect x="40" y="1271" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="1295.5" class="fx fb" text-anchor="middle">WRC 538 (step 8)</text>
+<text x="205" y="1310.5" class="fx" text-anchor="middle">M = Sbsel Ab hG with Sbsel = % × bolt yield; SH ≤ 2.0,</text>
+<text x="205" y="1325.5" class="fx" text-anchor="middle">ST ≤ 1.5, STO ≤ 1.0, SR ≤ 2.0, SH/f + ST, SR + ST, SH +</text>
+<text x="205" y="1340.5" class="fx" text-anchor="middle">STO ≤ 3.0 × flange yield</text>
+<polygon points="205,1387 370,1427 205,1467 40,1427" class="nd"/>
+<text x="205" y="1431" class="fx" text-anchor="middle">WRC 538 limits met?</text>
+<rect x="450" y="1399" width="270" height="56" rx="6" class="nd"/>
+<text x="585" y="1423.5" class="fx fb" text-anchor="middle">WRC 538 exceeded</text>
+<text x="585" y="1438.5" class="fx" text-anchor="middle">Warning only: review the assembly bolt stress</text>
+<rect x="40" y="1497" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="1521.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1536.5" class="fx" text-anchor="middle">Flange adequate when bolt area, stresses, rigidity and</text>
+<text x="205" y="1551.5" class="fx" text-anchor="middle">hub thickness pass</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,170 205,200" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,286 205,316" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,396 205,426" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="407" class="fy">Yes</text>
+<polyline points="370,356 450,356" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="350" class="fy">No</text>
+<polyline points="205,512 205,542" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,613 205,643" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,744 205,774" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,866 205,896" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="877" class="fy">Yes</text>
+<polyline points="370,820 450,820" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="814" class="fy">No</text>
+<polyline points="205,982 205,1012" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1104 205,1134" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1115" class="fy">Yes</text>
+<polyline points="370,1058 450,1058" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1052" class="fy">No</text>
+<polyline points="205,1241 205,1271" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1252" class="fy">Yes</text>
+<polyline points="370,1187.5 450,1187.5" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1181.5" class="fy">No</text>
+<polyline points="720,1187.5 738,1187.5 738,1488 205,1488" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1357 205,1387" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1467 205,1497" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="1478" class="fy">Yes</text>
+<polyline points="370,1427 450,1427" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="1421" class="fy">No</text>
+</svg>
+      <figcaption>Steps of this calculator, with the ASME VIII-1 Mandatory Appendix 2 and WRC 538 references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>

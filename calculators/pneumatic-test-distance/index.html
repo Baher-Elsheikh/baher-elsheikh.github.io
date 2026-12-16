@@ -174,6 +174,16 @@ footer{margin-top:28px;font-size:12.5px;color:var(--steel);border-top:1px solid 
   .printhead{display:block;font-size:11px;margin-bottom:8px}
   input,select{border:0;background:none;padding:0}
 }
+/* flow chart (same style as the API 579 Part 4 page) */
+section.flowsec figure.figwrap{display:block;margin:10px 0 4px;overflow-x:auto}
+section.flowsec svg.flow{width:100%;max-width:760px;min-width:520px;height:auto;display:block;font-family:var(--sans)}
+section.flowsec figcaption{font-size:12.5px;color:var(--steel);margin-top:6px}
+.flow .arh{fill:var(--steel)}
+.flow .nt{fill:var(--accent-soft);stroke:var(--accent)} .flow .nd{fill:var(--warn-soft);stroke:var(--warn)} .flow .np{fill:var(--panel);stroke:var(--accent)}
+.flow .ng{fill:var(--ok-soft);stroke:var(--ok)} .flow .nb{fill:var(--bad-soft);stroke:var(--bad)}
+.flow .fx{font-size:12px;fill:var(--ink)} .flow .fb{font-weight:600} .flow .fl{fill:none;stroke:var(--accent);stroke-width:1.4} .flow .fy{font-size:11px;font-weight:600;fill:var(--accent)}
+@media print{section.flowsec{break-before:page}}
+/* end flow chart */
 </style>
 <style id="accent-2026">
 section.step h2{background:var(--accent-soft);margin:-16px -20px 10px;padding:10px 20px;border-radius:10px 10px 0 0;border-bottom:2px solid var(--accent)}
@@ -256,6 +266,91 @@ legend{color:var(--accent)}
 
     <main class="report" id="report"></main>
   </div>
+
+  <section class="howto flowsec" id="flowchart" aria-labelledby="h-flow">
+    <h2 id="h-flow">Flow chart</h2>
+    <figure class="figwrap">
+<svg viewBox="0 0 760 1133" role="img" aria-label="Flow chart of the pneumatic test safe distance calculation" class="fig flow">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arh"/></marker></defs>
+<rect x="40" y="10" width="330" height="59" rx="29.5" class="nt"/>
+<text x="205" y="28.5" class="fx fb" text-anchor="middle">Start</text>
+<text x="205" y="43.5" class="fx" text-anchor="middle">Gas (k), volume, test pressure, atmospheric pressure,</text>
+<text x="205" y="58.5" class="fx" text-anchor="middle">Rscaled, TNT energy, fragment and piping options</text>
+<polygon points="205,99 370,145 205,191 40,145" class="nd"/>
+<text x="205" y="141.5" class="fx" text-anchor="middle">Piping: 8 pipe diameters</text>
+<text x="205" y="156.5" class="fx" text-anchor="middle">option?</text>
+<rect x="450" y="117" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="141.5" class="fx fb" text-anchor="middle">Volume</text>
+<text x="585" y="156.5" class="fx" text-anchor="middle">V = min(total volume, π/4 D² × 8D)</text>
+<rect x="40" y="221" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="245.5" class="fx fb" text-anchor="middle">Volume</text>
+<text x="205" y="260.5" class="fx" text-anchor="middle">V = total volume</text>
+<rect x="40" y="307" width="330" height="86" rx="6" class="np"/>
+<text x="205" y="331.5" class="fx fb" text-anchor="middle">Stored energy (step 1), 501-II</text>
+<text x="205" y="346.5" class="fx" text-anchor="middle">Pat = Pt + Pa; E = Pat V/(k − 1) [1 − (Pa/Pat)^((k −</text>
+<text x="205" y="361.5" class="fx" text-anchor="middle">1)/k)], exponent 0.286 for air and nitrogen; TNT = E /</text>
+<text x="205" y="376.5" class="fx" text-anchor="middle">qT (TNT energy, typically 4 266 920 J/kg)</text>
+<polygon points="205,423 370,463 205,503 40,463" class="nd"/>
+<text x="205" y="467" class="fx" text-anchor="middle">E ≤ 8 130 000 J?</text>
+<rect x="450" y="435" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="459.5" class="fx fb" text-anchor="middle">Blast distance, 501-III-1</text>
+<text x="585" y="474.5" class="fx" text-anchor="middle">Rb = 30 m (100 ft)</text>
+<rect x="40" y="533" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="557.5" class="fx fb" text-anchor="middle">Blast distance, Eq. (III-1)</text>
+<text x="205" y="572.5" class="fx" text-anchor="middle">Rb = Rscaled × (2 TNT)^(1/3)</text>
+<polygon points="205,619 370,665 205,711 40,665" class="nd"/>
+<text x="205" y="661.5" class="fx" text-anchor="middle">Fragments expected to reach</text>
+<text x="205" y="676.5" class="fx" text-anchor="middle">personnel?</text>
+<rect x="450" y="637" width="270" height="56" rx="6" class="np"/>
+<text x="585" y="661.5" class="fx fb" text-anchor="middle">Step 3 skipped</text>
+<text x="585" y="676.5" class="fx" text-anchor="middle">Table 501-III-2-1 not applied</text>
+<polygon points="205,741 370,787 205,833 40,787" class="nd"/>
+<text x="205" y="783.5" class="fx" text-anchor="middle">TNT within Table</text>
+<text x="205" y="798.5" class="fx" text-anchor="middle">501-III-2-1?</text>
+<rect x="450" y="751.5" width="270" height="71" rx="6" class="nb"/>
+<text x="585" y="776" class="fx fb" text-anchor="middle">Beyond the table</text>
+<text x="585" y="791" class="fx" text-anchor="middle">Evaluate the fragment distance by public-</text>
+<text x="585" y="806" class="fx" text-anchor="middle">domain methods, 501-III-2(b)</text>
+<rect x="40" y="863" width="330" height="56" rx="6" class="np"/>
+<text x="205" y="887.5" class="fx fb" text-anchor="middle">Fragment distance (step 3)</text>
+<text x="205" y="902.5" class="fx" text-anchor="middle">Rf from Table 501-III-2-1 (American Table of Distances)</text>
+<rect x="40" y="949" width="330" height="71" rx="6" class="np"/>
+<text x="205" y="973.5" class="fx fb" text-anchor="middle">Consequence distances (step 4)</text>
+<text x="205" y="988.5" class="fx" text-anchor="middle">For information, Table 501-III-1-1: R = Rscaled (2</text>
+<text x="205" y="1003.5" class="fx" text-anchor="middle">TNT)^(1/3) for Rscaled 20, 12, 6 and 2</text>
+<rect x="40" y="1050" width="330" height="71" rx="6" class="ng"/>
+<text x="205" y="1074.5" class="fx fb" text-anchor="middle">Result</text>
+<text x="205" y="1089.5" class="fx" text-anchor="middle">Governing distance = max(Rb, Rf) between personnel and</text>
+<text x="205" y="1104.5" class="fx" text-anchor="middle">the equipment under test</text>
+<polyline points="205,69 205,99" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,191 205,221" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="202" class="fy">No</text>
+<polyline points="370,145 450,145" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="139" class="fy">Yes</text>
+<polyline points="585,173 585,298 205,298" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,277 205,307" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,393 205,423" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,503 205,533" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="514" class="fy">No</text>
+<polyline points="370,463 450,463" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="457" class="fy">Yes</text>
+<polyline points="585,491 585,610 205,610" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,589 205,619" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,711 205,741" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="722" class="fy">Yes</text>
+<polyline points="370,665 450,665" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="659" class="fy">No</text>
+<polyline points="720,665 738,665 738,940 205,940" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,833 205,863" class="fl" marker-end="url(#fa)"/>
+<text x="211" y="844" class="fy">Yes</text>
+<polyline points="370,787 450,787" class="fl" marker-end="url(#fa)"/>
+<text x="378" y="781" class="fy">No</text>
+<polyline points="205,919 205,949" class="fl" marker-end="url(#fa)"/>
+<polyline points="205,1020 205,1050" class="fl" marker-end="url(#fa)"/>
+</svg>
+      <figcaption>Steps of this calculator, with the ASME PCC-2 Article 501 Mandatory Appendix II and III references.</figcaption>
+    </figure>
+  </section>
 
   <section class="howto noprint" id="howto" aria-labelledby="h-how">
     <h2 id="h-how">How to use this calculator</h2>
